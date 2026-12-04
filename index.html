@@ -365,7 +365,7 @@ input[type=checkbox]{accent-color:var(--ok);width:18px;height:18px}
       <div class="row" style="justify-content:space-between;margin-top:12px"><b style="font-size:14px">Bonos</b><button class="btn sm sec" id="qAddBono">+ Agregar bono</button></div>
       <p class="hint" style="margin:4px 0">Los de <b>alimentación, hospedaje y viáticos</b> van a tu <b>bolsa de bonos</b> y no a tu cuenta. Los de <b>producción</b> márcalos como "Extra a mi cuenta".</p>
       <div class="scroll"><table class="tbl qtbl" id="qBonos"></table></div>
-      <div class="row" style="justify-content:space-between;margin-top:12px"><span>Llega a tu cuenta: <b class="ok" id="qACuenta"></b></span><button class="btn" id="qRegBtn"></button></div>
+      <div class="row" style="justify-content:space-between;align-items:flex-end;margin-top:12px"><span>Llega a tu cuenta: <b class="ok" id="qACuenta"></b></span><div class="row" style="align-items:flex-end"><label>Fecha en que te pagaron<input type="date" id="qFechaPago"></label><button class="btn" id="qRegBtn"></button></div></div>
       <p class="hint" id="qRegInfo"></p>
     </div>
   </div>
@@ -719,7 +719,7 @@ function qDefault(){const dn=t=>{const d=D.deudas.find(x=>x.nombre.toLowerCase()
     q20:{sueldo:3259499,items:[it('Diezmo',255900,'Diezmo'),it('Comida',300000,'Comida y mercado'),it('U. Alda',375000,'Universidad y estudio',dn('alda')),it('Padres',150000,'Familia y regalos'),it('Aseo',150000,'Aseo y hogar'),it('U. Nico',470000,'Universidad y estudio',dn('nico')),it('Otros',150000,'Otros gastos'),it('Asobursatil',495000,'Pago de deudas',dn('asobursatil')),it('Alkosto',164900,'Pago de deudas',dn('alkosto'))],
         bonos:[bo('Alimentación',550000),bo('Hospedaje',150000),bo('Viático',0),bo('Estudio',0)]}},periodos:{}}}
 function Q(){if(!D.quincena)D.quincena=qDefault();return D.quincena}
-function qActual(){const t=new Date(),d=t.getDate();if(d>=20)return[hoy().slice(0,7),'q20'];if(d>=5)return[hoy().slice(0,7),'q5'];const p=new Date(t.getFullYear(),t.getMonth()-1,15);return[p.toISOString().slice(0,7),'q20']}
+function qActual(){const t=new Date(),d=t.getDate();if(d>=17)return[hoy().slice(0,7),'q20'];if(d>=2)return[hoy().slice(0,7),'q5'];const p=new Date(t.getFullYear(),t.getMonth()-1,15);return[p.toISOString().slice(0,7),'q20']}
 function qSel(){return[$('#qMes').value,$('#qQ').value]}
 function qPer(){const[m,q]=qSel(),k=m+'-'+q,P=Q().periodos;if(!P[k])P[k]={pagos:{},reg:null};return P[k]}
 function qFecha(){const[m,q]=qSel();const f=m+'-'+(q==='q5'?'05':'20');return f>hoy()?hoy():f}
@@ -748,7 +748,7 @@ function renderQuin(){qRelink();if(!$('#qMes').value){const[m,q]=qActual();$('#q
       <td class="n"><input type="number" step="any" style="text-align:right;min-width:100px" value="${b.monto}" ${reg?'disabled':''} onchange="qSet('bono','${b.id}','monto',this.value)"></td>
       <td><select ${reg?'disabled':''} onchange="qSet('bono','${b.id}','tipo',this.value)"><option value="bolsa" ${b.tipo==='bolsa'?'selected':''}>Bolsa de bonos (no va a mi cuenta)</option><option value="cuenta" ${b.tipo==='cuenta'?'selected':''}>Extra a mi cuenta (producción)</option></select></td>
       <td class="n">${reg?'':`<button class="btn sm del" onclick="qDel('bono','${b.id}')">✕</button>`}</td></tr>`).join('');
-  $('#qACuenta').textContent=fmt(aCuenta);
+  $('#qACuenta').textContent=fmt(aCuenta);const fp=$('#qFechaPago');if(reg){fp.value=P.reg.fecha;fp.disabled=true}else{if(fp.disabled||!fp.value)fp.value=hoy();fp.disabled=false}
   $('#qRegBtn').textContent=reg?'↩ Deshacer registro de esta quincena':'✔ Me pagaron: registrar en mi cuenta';$('#qRegBtn').className='btn '+(reg?'sec':'');
   $('#qRegInfo').textContent=reg?`Registrada el ${P.reg.fecha}: ${fmt(P.reg.aCuenta)} a tu cuenta y ${fmt(P.reg.bolsa)} a la bolsa de bonos.`:'Aún no registrada.';
   const total=T.items.reduce((s,i)=>s+(+i.monto||0),0);
@@ -766,7 +766,8 @@ function qDel(tipo,id){const[,q]=qSel(),T=Q().plantillas[q],o=qFind(tipo,id);if(
   if(tipo==='item')T.items=T.items.filter(x=>x.id!==id);else T.bonos=T.bonos.filter(x=>x.id!==id);save()}
 function qPagar(id,on){const P=qPer(),it=qFind('item',id);if(!it)return;
   if(on){const fe=hoy(),m={id:uid(),tipo:'egreso',fecha:fe,monto:+it.monto||0,categoria:it.cat||'Otros gastos',desc:it.nombre+' (quincena)'};D.movs.push(m);P.pagos[id]={movId:m.id};
-    const d=it.deuda&&D.deudas.find(x=>x.id===it.deuda);if(d){d.pagos.push({fecha:fe,monto:m.monto,movId:m.id});P.pagos[id].deuda=d.id}}
+    const d=it.deuda&&D.deudas.find(x=>x.id===it.deuda);if(d){d.pagos.push({fecha:fe,monto:m.monto,movId:m.id});P.pagos[id].deuda=d.id}
+    setTimeout(()=>aviso(`${it.nombre}: egreso de ${fmt(m.monto)} registrado hoy`+(d?` y abonado a ${d.nombre}`:'')),0)}
   else{const p=P.pagos[id];if(p){D.movs=D.movs.filter(x=>x.id!==p.movId);D.deudas.forEach(d=>d.pagos=d.pagos.filter(x=>x.movId!==p.movId))}delete P.pagos[id]}
   save()}
 $('#qMes').onchange=renderQuin;$('#qQ').onchange=renderQuin;
@@ -776,13 +777,14 @@ $('#qAddBono').onclick=()=>{const[,q]=qSel();Q().plantillas[q].bonos.push({id:ui
 $('#qRegBtn').onclick=()=>{const P=qPer(),[m,q]=qSel(),T=Q().plantillas[q];
   if(P.reg){if(!confirm('¿Deshacer el registro de esta quincena? Se quitan el ingreso de tu cuenta y los bonos de la bolsa.'))return;
     const mi=new Set(P.reg.movIds),bi=new Set(P.reg.bolsaIds);D.movs=D.movs.filter(x=>!mi.has(x.id));D.bolsa=(D.bolsa||[]).filter(x=>!bi.has(x.id));P.reg=null;return save()}
-  const fe=qFecha(),nom=(q==='q5'?'Quincena 5 ':'Quincena 20 ')+mesTxt(m);D.bolsa=D.bolsa||[];
+  const fe=$('#qFechaPago').value||hoy(),nom=(q==='q5'?'Quincena 5 ':'Quincena 20 ')+mesTxt(m);D.bolsa=D.bolsa||[];
   const bolsa=T.bonos.filter(b=>b.tipo==='bolsa'&&+b.monto>0),extra=T.bonos.filter(b=>b.tipo==='cuenta'&&+b.monto>0);
   const base=(+T.sueldo||0)-bolsa.reduce((s,b)=>s+ +b.monto,0);const reg={fecha:fe,sueldo:+T.sueldo||0,movIds:[],bolsaIds:[],aCuenta:base+extra.reduce((s,b)=>s+ +b.monto,0),bolsa:bolsa.reduce((s,b)=>s+ +b.monto,0)};
   if(base>0){const x={id:uid(),tipo:'ingreso',fecha:fe,monto:base,categoria:'Salario (quincena)',desc:nom};D.movs.push(x);reg.movIds.push(x.id)}
   extra.forEach(b=>{const x={id:uid(),tipo:'ingreso',fecha:fe,monto:+b.monto,categoria:'Bonos de producción',desc:b.nombre+' · '+nom};D.movs.push(x);reg.movIds.push(x.id)});
   bolsa.forEach(b=>{const x={id:uid(),fecha:fe,monto:+b.monto,desc:'Bono '+b.nombre+' · '+nom};D.bolsa.push(x);reg.bolsaIds.push(x.id)});
-  P.reg=reg;save()};
+  P.reg=reg;save();aviso(`Listo: ${fmt(reg.aCuenta)} quedó como ingreso del ${fe} en Ingresos y egresos`+(reg.bolsa?` y ${fmt(reg.bolsa)} en la bolsa de bonos`:'')+'.')};
+function aviso(txt){$$('.toast').forEach(x=>x.remove());const t=document.createElement('div');t.className='toast';t.textContent=txt;document.body.appendChild(t);setTimeout(()=>t.remove(),4000)}
 $('#fBolsa').onsubmit=e=>{e.preventDefault();const x=fd(e.target);D.bolsa=D.bolsa||[];D.bolsa.push({id:uid(),fecha:x.fecha,monto:-(+x.monto||0),desc:x.desc||'Gasto con bonos'});e.target.reset();e.target.fecha.value=hoy();save()};
 function delBolsa(id){if(conf()){D.bolsa=D.bolsa.filter(b=>b.id!==id);save()}}
 
