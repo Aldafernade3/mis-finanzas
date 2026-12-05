@@ -581,6 +581,7 @@ function renderResumen(){
   D.inv.filter(v=>!v.devuelto).forEach(v=>{const e=estadoInv(v);
     if(v.modo==='interes'&&e.pendiente>0.5)al.push(`<span class="warn">●</span> ${esc(v.nombre)}: tienes ${fmt(e.pendiente)} de intereses sin registrar como recibidos.`);
     if(v.modo==='fijo'&&e.diasVenc<=30)al.push(`<span class="warn">●</span> ${esc(v.nombre)} ${e.diasVenc<0?'venció hace '+(-e.diasVenc)+' días':'vence en '+e.diasVenc+' días'}: debes recibir ${fmt(v.final)}.`)});
+  {const se=pagosSinEgreso().filter(x=>x.p.fecha>=hoy().slice(0,4)+'-01-01');if(se.length)al.push(`<span class="warn">●</span> Tienes ${se.length} pago${se.length>1?'s':''} de deudas que no ${se.length>1?'están':'está'} en tus egresos (${se.map(x=>esc(x.d.nombre)+' '+fmt(x.p.monto)).join(', ')}). Si salieron de tu cuenta, ve a Deudas → Seguimiento y toca "Registrar egreso".`)}
   D.deudas.forEach(d=>{const e=estadoDeuda(d);if(e.saldo>0.5&&d.tasa>=2.5)al.push(`<span class="warn">●</span> ${esc(d.nombre)} tiene una tasa alta (${d.tasa} % mensual). Considera pagarla primero.`)});
   $('#alertas').innerHTML=`<h2>¿Cómo voy?</h2>`+(al.length?al.map(a=>`<div style="margin:6px 0">${a}</div>`).join(''):'<p class="hint">Registra ingresos y egresos para ver recomendaciones.</p>');
 
@@ -669,7 +670,8 @@ function accPago(tipo,id,i){return `<button class="btn sm sec" onclick="editar('
 function planDeuda(d){const i=d.tasa/100,c=cuotaDe(d);let saldo=d.monto;const P=d.pagos.map((p,ix)=>({...p,ix})).sort((a,b)=>a.fecha.localeCompare(b.fecha));
   const n=Math.max(d.cuotas,P.length);let rows='';const h=hoy();
   for(let k=1;k<=n;k++){const p=P[k-1],fe=fechaCuota(d,k),int=saldo*i;if(!p&&saldo<1)break;const val=p?p.monto:Math.min(c,saldo+int),cap=val-int;saldo=Math.max(0,saldo-cap);
-    const est=p?`<span class="ok">✔ Pagada ${p.fecha}</span>`:(fe<h?'<span class="bad">⚠ Vencida</span>':`<span class="hint">Pendiente</span>`);
+    const sin=p&&!(p.movId&&D.movs.some(m=>m.id===p.movId));
+    const est=p?`<span class="ok">✔ Pagada ${p.fecha}</span>`+(sin?` <span class="tag warn" title="Este pago no está en Ingresos y egresos, así que no se descontó de tu cuenta">sin egreso</span> <button class="btn sm sec" onclick="egresoPago('${d.id}',${p.ix})">Registrar egreso</button>`:''):(fe<h?'<span class="bad">⚠ Vencida</span>':`<span class="hint">Pendiente</span>`);
     rows+=`<tr><td>${k}</td><td>${fe}</td><td class="n">${fmt(val)}</td><td class="n">${fmt(int)}</td><td class="n">${fmt(cap)}</td><td class="n">${fmt(saldo)}</td><td>${est}</td><td class="n" style="white-space:nowrap">${p?accPago('pago',d.id,p.ix):''}</td></tr>`}
   return `<div class="scroll"><table class="tbl"><tr><th>#</th><th>Fecha</th><th class="n">Cuota</th><th class="n">Interés</th><th class="n">Abono capital</th><th class="n">Saldo</th><th>Estado</th><th></th></tr>${rows}</table></div>`}
 function planInv(v,e){const h=hoy();let t='';
@@ -704,6 +706,8 @@ $('#dEdit').addEventListener('close',()=>{if($('#dEdit').returnValue!=='ok'||!ED
   if(k==='deuda'&&!(o.cuotas>0))o.cuotas=1;
   const link=o.movId&&D.movs.find(m=>m.id===o.movId),fl=o.fondoId&&(D.fondo||[]).find(x=>x.id===o.fondoId);
   if(k==='pago'||k==='cobro'){if(link){link.fecha=o.fecha;link.monto=o.monto}if(fl){fl.fecha=o.fecha;fl.monto=o.monto}}
+  if(k==='mov'){D.deudas.forEach(d=>d.pagos.forEach(p=>{if(p.movId===o.id){p.fecha=o.fecha;p.monto=o.monto}}));D.inv.forEach(v=>v.cobros.forEach(c=>{if(c.movId===o.id){c.fecha=o.fecha;c.monto=o.monto}}));
+    (D.fondo||[]).forEach(f=>{if(f.movId===o.id){f.fecha=o.fecha;f.monto=f.monto<0?-o.monto:o.monto}})}
   if(k==='fondo'&&o.movId){const m=D.movs.find(x=>x.id===o.movId);if(m){m.fecha=o.fecha;m.monto=Math.abs(o.monto);m.tipo=o.monto>=0?'egreso':'ingreso'}}
   if(k==='inv'&&o.origen){if(o.origen.tipo==='cuenta'){const m=D.movs.find(x=>x.id===o.origen.id);if(m){m.monto=o.capital;m.fecha=o.inicio;m.desc=o.nombre}}
     else{const x=(D.fondo||[]).find(z=>z.id===o.origen.id);if(x){x.monto=-o.capital;x.fecha=o.inicio}}}
@@ -733,7 +737,7 @@ function renderQuin(){qRelink();if(!$('#qMes').value){const[m,q]=qActual();$('#q
   const opDeu=sel=>'<option value="">—</option>'+D.deudas.map(d=>`<option value="${d.id}" ${d.id===sel?'selected':''}>${esc(d.nombre)}</option>`).join('');
   const opCat=sel=>CATS_E.map(c=>`<option ${c===sel?'selected':''}>${esc(c)}</option>`).join('');
   let pag=0,pend=0;
-  $('#qItems').innerHTML='<tr><th>Pagado</th><th>Gasto</th><th class="n">Valor</th><th>Categoría</th><th>Abona a deuda</th><th></th></tr>'+T.items.map(it=>{const p=P.pagos[it.id];const m=p&&D.movs.find(x=>x.id===p.movId);const val=m?m.monto:it.monto;p?pag+=val:pend+=it.monto;
+  $('#qItems').innerHTML='<tr><th>Pagado</th><th>Gasto</th><th class="n">Valor</th><th>Categoría</th><th>Abona a deuda</th><th></th></tr>'+T.items.map(it=>{let p=P.pagos[it.id];const m=p&&D.movs.find(x=>x.id===p.movId);if(p&&!m&&!(p.deuda&&D.deudas.some(d=>d.pagos.some(x=>x.movId===p.movId)))){delete P.pagos[it.id];p=null}const val=m?m.monto:it.monto;p?pag+=val:pend+=it.monto;
     return `<tr class="${p?'qok':''}"><td><input type="checkbox" style="width:22px;height:22px" ${p?'checked':''} onchange="qPagar('${it.id}',this.checked)"></td>
       <td><input value="${esc(it.nombre)}" onchange="qSet('item','${it.id}','nombre',this.value)"></td>
       <td class="n"><input type="number" step="any" style="text-align:right;min-width:110px" value="${val}" onchange="qSet('item','${it.id}','monto',this.value)"></td>
@@ -831,13 +835,26 @@ function reabrirInv(id){const v=D.inv.find(x=>x.id===id);if(!v||!confirm('¿Reab
   const ids=new Set(v.movIds||[]);D.movs=D.movs.filter(m=>!ids.has(m.id));const fi=new Set(v.fondoIds||[]);D.fondo=(D.fondo||[]).filter(f=>!fi.has(f.id));delete v.fondoIds;v.cobros=v.cobros.filter(c=>!c.cierre&&!(c.monto===0));
   v.devuelto=false;delete v.fechaFin;delete v.recibidoFinal;delete v.destino;delete v.movIds;save()}
 const conf=()=>confirm('¿Seguro que quieres eliminarlo?');
-function delMov(id){if(conf()){D.movs=D.movs.filter(m=>m.id!==id);save()}}
+function ligados(id){const L=[];D.deudas.forEach(d=>d.pagos.forEach(p=>{if(p.movId===id)L.push('el pago de "'+d.nombre+'"')}));
+  D.inv.forEach(v=>v.cobros.forEach(c=>{if(c.movId===id)L.push('el pago recibido de "'+v.nombre+'"')}));
+  (D.fondo||[]).forEach(f=>{if(f.movId===id)L.push('el movimiento del fondo')});
+  Object.values(Q().periodos).forEach(P=>Object.values(P.pagos||{}).forEach(x=>{if(x.movId===id)L.push('la marca de pagado en Quincena')}));return L}
+function soltar(id){D.deudas.forEach(d=>d.pagos=d.pagos.filter(p=>p.movId!==id));D.inv.forEach(v=>{v.cobros=v.cobros.filter(c=>c.movId!==id);if(v.movIds)v.movIds=v.movIds.filter(x=>x!==id)});
+  D.fondo=(D.fondo||[]).filter(f=>f.movId!==id);
+  Object.values(Q().periodos).forEach(P=>{Object.keys(P.pagos||{}).forEach(k=>{if(P.pagos[k].movId===id)delete P.pagos[k]});if(P.reg&&P.reg.movIds)P.reg.movIds=P.reg.movIds.filter(x=>x!==id)})}
+function delMov(id){const L=ligados(id);if(!confirm(L.length?`Este movimiento también está conectado con: ${[...new Set(L)].join(' y ')}. Si lo eliminas, eso también se quita para que todo cuadre. ¿Eliminar?`:'¿Seguro que quieres eliminarlo?'))return;
+  D.movs=D.movs.filter(m=>m.id!==id);soltar(id);save()}
 function delDeu(id){if(conf()){D.deudas=D.deudas.filter(m=>m.id!==id);save()}}
 function delInv(id){if(conf()){D.inv=D.inv.filter(m=>m.id!==id);save()}}
 function quitarLink(o){if(o&&o.movId)D.movs=D.movs.filter(m=>m.id!==o.movId);if(o&&o.fondoId)D.fondo=(D.fondo||[]).filter(f=>f.id!==o.fondoId)}
+function egresoPago(did,ix){const d=D.deudas.find(x=>x.id===did),p=d&&d.pagos[ix];if(!p)return;
+  if(!confirm(`¿Registrar el pago de ${fmt(p.monto)} del ${p.fecha} a "${d.nombre}" como egreso? Se descuenta de tu cuenta.`))return;
+  const m={id:uid(),tipo:'egreso',fecha:p.fecha,monto:+p.monto||0,categoria:'Pago de deudas',desc:d.nombre};D.movs.push(m);const viejo=p.movId;p.movId=m.id;
+  if(viejo)Object.values(Q().periodos).forEach(P=>Object.values(P.pagos||{}).forEach(x=>{if(x.movId===viejo)x.movId=m.id}));save();aviso(`Egreso de ${fmt(m.monto)} registrado el ${m.fecha}`)}
+function pagosSinEgreso(){const L=[];D.deudas.forEach(d=>d.pagos.forEach(p=>{if(!(p.movId&&D.movs.some(m=>m.id===p.movId)))L.push({d,p})}));return L}
 function delPago(id,i){if(conf()){const d=D.deudas.find(d=>d.id===id);quitarLink(d.pagos[i]);d.pagos.splice(i,1);save()}}
 function delCobro(id,i){if(conf()){const v=D.inv.find(d=>d.id===id);quitarLink(v.cobros[i]);v.cobros.splice(i,1);save()}}
-function delFondo(id){if(conf()){D.fondo=D.fondo.filter(f=>f.id!==id);save()}}
+function delFondo(id){if(conf()){const f=D.fondo.find(x=>x.id===id);if(f&&f.movId)D.movs=D.movs.filter(m=>m.id!==f.movId);D.fondo=D.fondo.filter(f=>f.id!==id);save()}}
 
 function bajar(nombre,txt,tipo){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:tipo}));a.download=nombre;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 $('#bExp').onclick=async()=>{bajar('mis-finanzas-'+S.user+'-'+hoy()+'.cifrado.json',JSON.stringify(await encryptWith(D,S.key,S.salt,S.user)),'application/json')};
