@@ -209,6 +209,7 @@ ul.rec li:first-child{border-top:0}ul.rec .ic{flex:0 0 22px;text-align:center}
 textarea{width:100%;background:var(--inp);border:1px solid var(--line2);border-radius:10px;padding:9px;color:var(--txt);font:inherit;font-size:13px}
 .saldo-l{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}.saldo-l b{font-size:24px;font-weight:600;letter-spacing:-.02em}
 @media (max-width:760px){#tTrii tr:first-child{display:none}#tTrii tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line)}#tTrii td{border:0;padding:2px 0;text-align:left!important}#tTrii td[data-l]::before{content:attr(data-l);display:block;font-size:11px;color:var(--mut);margin-bottom:2px}#tTrii td input,#tTrii td select{min-width:0!important;width:100%}#tTrii td[colspan]{grid-column:1/-1}#cTrii .scroll{overflow:visible}.sal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.item.fin{opacity:.7}
 .tema{border:1px solid var(--line2);border-radius:14px;padding:10px;cursor:pointer;background:transparent;color:var(--txt);text-align:left;font:inherit;font-size:13px}
 .tema.on{border-color:var(--txt);box-shadow:0 0 0 1px var(--txt)}
 .tema .sw{display:flex;height:42px;border-radius:9px;overflow:hidden;margin-bottom:8px;border:1px solid rgba(128,128,128,.25)}.tema .sw i{flex:1}
@@ -665,9 +666,9 @@ function renderDeudas(){
 }
 
 function renderInv(){
-  const L=D.inv.map(v=>({v,e:estadoInv(v)}));const act=L.filter(x=>!x.v.devuelto);
+  const L=D.inv.map(v=>({v,e:estadoInv(v)})).sort((a,b)=>(a.v.devuelto?1:0)-(b.v.devuelto?1:0)||(a.v.devuelto?String(b.v.fechaFin||'').localeCompare(String(a.v.fechaFin||'')):String(a.v.inicio||'').localeCompare(String(b.v.inicio||''))));const act=L.filter(x=>!x.v.devuelto);
   $('#kInv').innerHTML=kpi('Capital trabajando',fmt(act.reduce((s,x)=>s+x.v.capital,0)),'','ok')+kpi('Interés mensual esperado',fmt(act.filter(x=>x.v.modo==='interes').reduce((s,x)=>s+x.e.mensual,0)))+kpi('Ganancias recibidas',fmt(L.reduce((s,x)=>s+x.e.recibido,0)),'','ok')+kpi('Intereses pendientes',fmt(act.reduce((s,x)=>s+(x.e.pendiente||0),0)),'','warn');
-  $('#lInv').innerHTML=L.length?L.map(({v,e})=>`<div class="item">
+  $('#lInv').innerHTML=L.length?L.map(({v,e},i)=>(v.devuelto&&(i===0||!L[i-1].v.devuelto)?'<h3 class="grp">Ya terminadas</h3>':'')+`<div class="item${v.devuelto?' fin':''}">
     <div class="row" style="justify-content:space-between"><h3>${esc(v.nombre)} <span class="tag">${v.modo==='interes'?'Interés mensual':'Plazo fijo'}</span> ${v.devuelto?'<span class="tag ok">Terminada '+v.fechaFin+'</span>':''}</h3><div class="row"><button class="btn sm sec" onclick="editar('inv','${v.id}')">✎ Editar</button><button class="btn sm del" onclick="delInv('${v.id}')">Eliminar</button></div></div>
     ${v.modo==='interes'?`
       <div class="hint" style="margin:4px 0">Capital ${fmt(v.capital)} al ${v.tasa} % mensual desde ${v.inicio} · ${fmt(e.mensual)}/mes · plazo indefinido</div>
@@ -862,13 +863,15 @@ function renderTrii(){const t=TR(),x=triiTot(),tasa=+t.tasa||0;
     '';
   $('#triiEf').innerHTML=`<label>Efectivo en Trii (pesos)${inp('ef','efectivoCOP',t.efectivoCOP||0,0)}</label><label>Efectivo en Trii (dólares)${inp('ef','efectivoUSD',t.efectivoUSD||0,0)}</label><label>Dólar hoy (pesos por US$)${inp('ef','tasa',tasa||'',0,'placeholder="Ej: 3900"')}</label>`;
   const A=[...t.aportes].sort((a,b)=>b.fecha.localeCompare(a.fecha));
-  $('#tTriiAp').innerHTML=A.length?'<tr><th>Fecha</th><th>Detalle</th><th class="n">Valor</th><th></th></tr>'+A.map(a=>`<tr><td>${a.fecha}</td><td>${esc(a.desc||'')}</td><td class="n ${a.monto>=0?'':'bad'}">${a.monto>=0?'+':'−'}${fmt(Math.abs(a.monto))}</td><td class="n"><button class="btn sm del" onclick="triiDelAp('${a.id}')">✕</button></td></tr>`).join(''):'<tr><td class="hint">Sin aportes registrados.</td></tr>'}
+  $('#tTriiAp').innerHTML=A.length?'<tr><th>Fecha</th><th>Detalle</th><th>¿De dónde salió?</th><th class="n">Valor</th><th></th></tr>'+A.map(a=>{const o=a.movId?'cuenta':a.fondoId?'fondo':'';return `<tr><td>${a.fecha}</td><td>${esc(a.desc||'')}</td><td><select onchange="triiOrigen('${a.id}',this.value)" style="min-width:150px"><option value="cuenta" ${o==='cuenta'?'selected':''}>${a.monto>=0?'De':'A'} mi cuenta</option><option value="fondo" ${o==='fondo'?'selected':''}>${a.monto>=0?'De':'A'} mi fondo</option><option value="" ${o===''?'selected':''}>No mover nada</option></select></td><td class="n ${a.monto>=0?'':'bad'}">${a.monto>=0?'+':'−'}${fmt(Math.abs(a.monto))}</td><td class="n"><button class="btn sm del" onclick="triiDelAp('${a.id}')">✕</button></td></tr>`}).join(''):'<tr><td class="hint">Sin aportes registrados.</td></tr>'}
 function triiSet(id,c,v){const t=TR();if(id==='ef'){t[c]=+v||0}else{const p=t.pos.find(x=>x.id===id);if(!p)return;p[c]=c==='ticker'?String(v).trim().toUpperCase():c==='mon'?v:(+v||0)}triiFoto();save()}
 function triiDel(id){const t=TR(),p=t.pos.find(x=>x.id===id);if(!p||!confirm(`¿Quitar ${p.ticker||'esta acción'} de la lista?`))return;t.pos=t.pos.filter(x=>x.id!==id);triiFoto();save()}
 function triiDelAp(id){const t=TR(),a=t.aportes.find(x=>x.id===id);if(!a||!conf())return;quitarLink(a);t.aportes=t.aportes.filter(x=>x.id!==id);save()}
-function triiAporte(fecha,monto,org,desc,ext){const t=TR(),ap=monto>=0,a={id:uid(),fecha,monto,desc:desc||(ap?'Aporte a Trii':'Retiro de Trii')};if(ext)a.ext=ext;
-  if(org==='cuenta'){const m={id:uid(),tipo:ap?'egreso':'ingreso',fecha,monto:Math.abs(monto),categoria:'Inversión Trii',desc:a.desc,traslado:true};D.movs.push(m);a.movId=m.id}
-  if(org==='fondo'){D.fondo=D.fondo||[];const f={id:uid(),fecha,monto:-monto,desc:ap?'A Trii':'Desde Trii'};D.fondo.push(f);a.fondoId=f.id}
+function triiLink(a,org){const ap=a.monto>=0;delete a.movId;delete a.fondoId;
+  if(org==='cuenta'){const m={id:uid(),tipo:ap?'egreso':'ingreso',fecha:a.fecha,monto:Math.abs(a.monto),categoria:'Inversión Trii',desc:a.desc,traslado:true};D.movs.push(m);a.movId=m.id}
+  if(org==='fondo'){D.fondo=D.fondo||[];const f={id:uid(),fecha:a.fecha,monto:-a.monto,desc:ap?'A Trii':'Desde Trii'};D.fondo.push(f);a.fondoId=f.id}}
+function triiOrigen(id,org){const a=TR().aportes.find(x=>x.id===id);if(!a)return;quitarLink(a);triiLink(a,org);save();aviso(org==='fondo'?`Listo: ${fmt(Math.abs(a.monto))} ahora salen de tu fondo`:org==='cuenta'?`Listo: ${fmt(Math.abs(a.monto))} ahora salen de tu cuenta`:'Listo: este aporte ya no mueve tu cuenta ni tu fondo')}
+function triiAporte(fecha,monto,org,desc,ext){const t=TR(),a={id:uid(),fecha,monto,desc:desc||(monto>=0?'Aporte a Trii':'Retiro de Trii')};if(ext)a.ext=ext;triiLink(a,org);
   t.aportes.push(a);return a}
 $('#triiAdd').onclick=()=>{TR().pos.push({id:uid(),ticker:'',mon:'USD',cant:0,costo:0,precio:0});save();setTimeout(()=>{const r=$$('#tTrii tr');const i=r[r.length-2]&&r[r.length-2].querySelector('input');if(i)i.focus()},50)};
 $('#fTrii').onsubmit=e=>{e.preventDefault();const x=fd(e.target),v=+x.monto||0;if(!v)return;triiAporte(x.fecha,x.tipo==='ap'?v:-v,x.org);e.target.reset();e.target.fecha.value=hoy();save();aviso(x.tipo==='ap'?`Aporte de ${fmt(v)} a Trii guardado`:`Retiro de ${fmt(v)} de Trii guardado`)};
@@ -877,8 +880,8 @@ $('#triiPaste').onclick=()=>{let d;try{d=JSON.parse($('#triiTxt').value.trim());
   t.pos=d.pos.map(p=>({id:uid(),ticker:String(p.ticker||'').toUpperCase(),mon:p.mon==='COP'?'COP':'USD',cant:+p.cant||0,costo:+p.costo||0,precio:+p.precio||0}));
   const nuevos=(d.aportes||[]).filter(a=>!t.aportes.some(b=>b.ext&&b.ext===String(a.ext)));
   if(nuevos.length){const tot=nuevos.reduce((s,a)=>s+(+a.monto||0),0);
-    const desc=confirm(`El código trae ${nuevos.length} ${nuevos.length===1?'aporte':'aportes'} por ${fmt(tot)}.\n\n¿Lo descuento de tu cuenta?\n• Acepta si AÚN NO lo registraste en Ingresos y egresos.\n• Cancela si ya lo anotaste como gasto (en ese caso, borra ese gasto en Ingresos y egresos para que no cuente como gasto del mes).`);
-    nuevos.forEach(a=>triiAporte(a.fecha,+a.monto||0,desc?'cuenta':'',a.desc,String(a.ext||'')))}
+    const org=confirm(`El código trae ${nuevos.length} ${nuevos.length===1?'aporte':'aportes'} por ${fmt(tot)}.\n\n¿Ese dinero salió de tu FONDO?\n(Acepta = sí, del fondo. Cancela = no)`)?'fondo':confirm(`¿Entonces lo descuento de tu CUENTA?\n• Acepta si AÚN NO lo registraste en Ingresos y egresos.\n• Cancela si ya lo anotaste (luego puedes cambiarlo en "Pasar o sacar dinero de Trii").`)?'cuenta':'';
+    nuevos.forEach(a=>triiAporte(a.fecha,+a.monto||0,org,a.desc,String(a.ext||'')))}
   triiFoto();if(d.fecha)t.act=d.fecha;$('#triiTxt').value='';save();aviso('Trii actualizado: vale '+fmt(triiTot().valor))};
 
 // ---------- Salud financiera y recomendaciones ----------
