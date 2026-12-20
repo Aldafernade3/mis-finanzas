@@ -196,6 +196,19 @@ dialog::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(4px)}
 form .btn{min-height:40px}
 input[type=checkbox]{accent-color:var(--ok);width:18px;height:18px}
 .qtbl input[type=checkbox]{width:20px;height:20px}
+.grid.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sal{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr));margin:10px 0 4px}
+.sal>div{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--item)}
+.sal .n{font-size:12px;color:var(--mut)}.sal .x{font-size:17px;font-weight:600;margin:6px 0 2px}.sal .h{font-size:11px;color:var(--mut)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.dot.d0{background:var(--ok)}.dot.d1{background:var(--warn)}.dot.d2{background:var(--bad)}
+.score{display:flex;align-items:center;gap:10px}.score b{font-size:26px;font-weight:650;letter-spacing:-.03em}
+.meter{height:6px;border-radius:4px;background:var(--card2);overflow:hidden;width:140px}.meter i{display:block;height:100%}
+ul.rec{list-style:none;padding:0;margin:6px 0 0}ul.rec li{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line);line-height:1.45;font-size:14px}
+ul.rec li:first-child{border-top:0}ul.rec .ic{flex:0 0 22px;text-align:center}
+textarea{width:100%;background:var(--inp);border:1px solid var(--line2);border-radius:10px;padding:9px;color:var(--txt);font:inherit;font-size:13px}
+.saldo-l{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}.saldo-l b{font-size:24px;font-weight:600;letter-spacing:-.02em}
+@media (max-width:760px){#tTrii tr:first-child{display:none}#tTrii tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line)}#tTrii td{border:0;padding:2px 0;text-align:left!important}#tTrii td[data-l]::before{content:attr(data-l);display:block;font-size:11px;color:var(--mut);margin-bottom:2px}#tTrii td input,#tTrii td select{min-width:0!important;width:100%}#tTrii td[colspan]{grid-column:1/-1}#cTrii .scroll{overflow:visible}.sal{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tema{border:1px solid var(--line2);border-radius:14px;padding:10px;cursor:pointer;background:transparent;color:var(--txt);text-align:left;font:inherit;font-size:13px}
 .tema.on{border-color:var(--txt);box-shadow:0 0 0 1px var(--txt)}
 .tema .sw{display:flex;height:42px;border-radius:9px;overflow:hidden;margin-bottom:8px;border:1px solid rgba(128,128,128,.25)}.tema .sw i{flex:1}
@@ -227,7 +240,7 @@ input[type=checkbox]{accent-color:var(--ok);width:18px;height:18px}
     <button data-s="quin" data-tip="Quincena: tus gastos fijos y bonos" aria-label="Quincena: tus gastos fijos y bonos"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg><span class="lbl">Quincena</span></button>
     <button data-s="movs" data-tip="Ingresos y egresos de tu cuenta" aria-label="Ingresos y egresos de tu cuenta"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4"/></svg><span class="lbl">Movimientos</span></button>
     <button data-s="deudas" data-tip="Créditos y deudas" aria-label="Créditos y deudas"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg><span class="lbl">Deudas</span></button>
-    <button data-s="inv" data-tip="Dinero trabajando y fondo" aria-label="Dinero trabajando y fondo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 7l-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg><span class="lbl">Inversiones</span></button>
+    <button data-s="inv" data-tip="Inversiones: Trii, préstamos y fondo" aria-label="Inversiones: Trii, préstamos y fondo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 7l-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg><span class="lbl">Inversiones</span></button>
     <button data-s="datos" data-tip="Respaldo, Drive y seguridad" aria-label="Respaldo, Drive y seguridad"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span class="lbl">Respaldo</span></button>
     </nav>
     <div class="row hdr-r"><span class="hint" id="sync"></span><button class="icon-btn" id="bTema" data-tip="Colores de la app" aria-label="Colores de la app"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16a5 5 0 0 0 5-5c0-4-4-7.2-9-7.2z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></button><button class="icon-btn" id="bLogout" data-tip="Cerrar sesión" aria-label="Cerrar sesión"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></button></div>
@@ -255,17 +268,16 @@ input[type=checkbox]{accent-color:var(--ok);width:18px;height:18px}
     <div class="card"><h2>Ingresos vs egresos (12 meses)</h2><canvas id="chMes"></canvas></div>
     <div class="card"><h2>Egresos por categoría (mes)</h2><canvas id="chCat"></canvas></div>
     <div class="card"><h2>Ahorro acumulado</h2><canvas id="chAcum"></canvas></div>
-    <div class="card"><h2>Lo que tengo vs lo que debo</h2><canvas id="chPat"></canvas></div>
   </div>
 </section>
 
 <!-- MOVIMIENTOS -->
 <section id="movs">
   <div class="card">
-    <div class="row" style="justify-content:space-between;align-items:flex-end">
-      <div class="kpi"><div class="l">Dinero en la cuenta hoy</div><div class="v" id="saldoCta"></div><div class="s" id="saldoDes"></div></div>
-      <form id="fCta" class="inline" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));max-width:460px"><label>¿Cuánto tienes realmente hoy?<input type="number" name="real" step="any" required placeholder="Ej: 182450"></label><button class="btn sec">Ajustar saldo</button></form>
-    </div>
+    <div class="saldo-l"><span class="hint" style="margin:0">Saldo en tu cuenta hoy</span><b id="saldoCta"></b><span class="hint" style="margin:0" id="saldoDes"></span></div>
+    <details data-k="ajCta"><summary>¿No cuadra con tu banco? Ajustar al saldo real</summary>
+      <form id="fCta" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));max-width:460px;margin-top:10px"><label>¿Cuánto tienes realmente hoy?<input type="number" name="real" step="any" required placeholder="Ej: 182450"></label><button class="btn sec">Ajustar saldo</button></form>
+    </details>
   </div>
   <details class="card addbox" data-k="addMov"><summary>+ Registrar un movimiento con más detalle</summary>
     <form id="fMov">
@@ -310,6 +322,29 @@ input[type=checkbox]{accent-color:var(--ok);width:18px;height:18px}
 
 <!-- INVERSIONES -->
 <section id="inv">
+  <div class="card" id="cTrii">
+    <div class="row" style="justify-content:space-between;align-items:baseline"><h2 style="margin:0">Trii · bolsa de valores</h2><span class="hint" style="margin:0" id="triiAct"></span></div>
+    <p class="hint">Tus acciones y ETF en Trii. Cambia el <b>precio de hoy</b> de cada una (lo ves en la app de Trii) y la app calcula cuánto vas ganando. Lo que pongas en Trii no cuenta como gasto: es dinero que sigue siendo tuyo.</p>
+    <div class="grid" id="kTrii"></div>
+    <div class="scroll"><table class="tbl qtbl" id="tTrii"></table></div>
+    <div class="row" style="margin-top:10px"><button class="btn sm sec" id="triiAdd">+ Agregar acción</button></div>
+    <div id="triiEf" class="grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:12px"></div>
+    <details data-k="triiAp"><summary>Pasar o sacar dinero de Trii</summary>
+      <form id="fTrii" style="margin-top:10px">
+        <label>¿Qué hiciste?<select name="tipo"><option value="ap">Pasé dinero a Trii</option><option value="re">Saqué dinero de Trii</option></select></label>
+        <label>Valor (pesos)<input type="number" name="monto" step="any" min="0" required></label>
+        <label>Fecha<input type="date" name="fecha" required></label>
+        <label>¿De dónde / a dónde?<select name="org"><option value="cuenta">Mi cuenta</option><option value="fondo">Mi fondo</option><option value="">No mover nada (ya lo registré)</option></select></label>
+        <button class="btn sec">Guardar</button>
+      </form>
+      <div class="scroll"><table class="tbl" id="tTriiAp"></table></div>
+    </details>
+    <details data-k="triiCode"><summary>Actualizar con un código de Claude</summary>
+      <p class="hint">Pídele a Claude "actualiza mi Trii": te da un código con tus acciones, precios y saldo. Pégalo aquí y toca Actualizar.</p>
+      <textarea id="triiTxt" rows="3" placeholder='{"trii":{...}}'></textarea>
+      <div class="row" style="margin-top:8px"><button class="btn sm" id="triiPaste">Actualizar</button></div>
+    </details>
+  </div>
   <div class="card">
     <div class="row" style="justify-content:space-between;align-items:flex-end">
       <div class="kpi"><div class="l">Dinero en el fondo · guardado, sin trabajar</div><div class="v ok" id="saldoFondo"></div><div class="s">Aparte de tu cuenta y de lo que está trabajando</div></div>
@@ -398,10 +433,11 @@ input[type=checkbox]{accent-color:var(--ok);width:18px;height:18px}
     <div class="row">
       <button class="btn" id="bExp">Descargar respaldo (.json)</button>
       <label class="btn sec" style="flex-direction:row;color:var(--txt)">Cargar respaldo<input type="file" id="bImp" accept=".json" hidden></label>
-      <label class="btn sec" style="flex-direction:row;color:var(--txt)">Importar desde Excel (mis-finanzas.xlsx)<input type="file" id="bXls" accept=".xlsx" hidden></label>
-      <button class="btn sec" id="bDemo">Cargar datos de ejemplo</button>
-      <button class="btn del" id="bClr">Borrar todo</button>
     </div>
+    <details><summary>Opciones avanzadas</summary><div class="row" style="margin-top:10px">
+      <label class="btn sec" style="flex-direction:row;color:var(--txt)">Importar desde Excel (mis-finanzas.xlsx)<input type="file" id="bXls" accept=".xlsx" hidden></label>
+      <button class="btn del" id="bClr">Borrar todo</button>
+    </div></details>
   </div>
   <div class="card">
     <h2>Seguridad</h2>
@@ -446,7 +482,7 @@ async function encryptWith(obj,key,salt,user){const iv=crypto.getRandomValues(ne
   return{app:'misFinanzas',v:1,user,kdf:'PBKDF2-SHA256',iter:ITER,salt:b64(salt),iv:b64(iv),ct:b64(new Uint8Array(ct))}}
 async function decryptKey(env,key){return JSON.parse(td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(env.iv),additionalData:te.encode('misFinanzas')},key,ub64(env.ct))))}
 async function decryptEnv(env,pass){const salt=ub64(env.salt);const key=await deriveKey(pass,salt,env.iter||ITER);return{data:await decryptKey(env,key),key,salt}}
-function sanitize(d){if(!d||!Array.isArray(d.movs))throw new Error('formato');return{movs:d.movs,deudas:Array.isArray(d.deudas)?d.deudas:[],inv:Array.isArray(d.inv)?d.inv:[],cuenta:{inicial:+(d.cuenta&&d.cuenta.inicial)||0},fondo:Array.isArray(d.fondo)?d.fondo:[],bolsa:Array.isArray(d.bolsa)?d.bolsa:[],quincena:d.quincena&&d.quincena.plantillas?d.quincena:null}}
+function sanitize(d){if(!d||!Array.isArray(d.movs))throw new Error('formato');return{movs:d.movs,deudas:Array.isArray(d.deudas)?d.deudas:[],inv:Array.isArray(d.inv)?d.inv:[],cuenta:{inicial:+(d.cuenta&&d.cuenta.inicial)||0},fondo:Array.isArray(d.fondo)?d.fondo:[],bolsa:Array.isArray(d.bolsa)?d.bolsa:[],quincena:d.quincena&&d.quincena.plantillas?d.quincena:null,trii:d.trii&&Array.isArray(d.trii.pos)?d.trii:null}}
 
 const sb=CFG.url.startsWith('__')?null:supabase.createClient(CFG.url,CFG.anon,{auth:{persistSession:false,autoRefreshToken:true,detectSessionInUrl:false}});
 let S=null; // sesión: {user,uid,key,salt,version}
@@ -544,7 +580,7 @@ function totales(mes){
   const activas=D.deudas.map(d=>({d,e:estadoDeuda(d)})).filter(x=>x.e.saldo>0.5);
   const deuda=activas.reduce((s,x)=>s+x.e.saldo,0), cuotas=activas.reduce((s,x)=>s+Math.min(x.e.cuota,x.e.saldo*(1+x.d.tasa/100)),0);
   const invAct=D.inv.filter(v=>!v.devuelto);
-  const invertido=invAct.reduce((s,v)=>s+v.capital,0);
+  const invertido=invAct.reduce((s,v)=>s+v.capital,0)+triiTot().valor;
   const pasivo=invAct.filter(v=>v.modo==='interes').reduce((s,v)=>s+v.capital*v.tasa/100,0);
   return{ing,egr,neto:ing-egr,deuda,cuotas,invertido,pasivo,delMes}
 }
@@ -555,7 +591,7 @@ function chart(id,cfg){charts[id]?.destroy();charts[id]=new Chart($('#'+id),cfg)
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 function kpi(l,v,s,cls=''){return`<div class="card kpi"><div class="l">${l}</div><div class="v ${cls}">${v}</div>${s?`<div class="s">${s}</div>`:''}</div>`}
 
-function render(){const abiertos=new Set($$('details[data-k][open]').map(x=>x.dataset.k));renderResumen();renderMovs();renderDeudas();renderInv();renderFondo();renderQuin();$$('details[data-k]').forEach(x=>{if(abiertos.has(x.dataset.k))x.open=true});
+function render(){const abiertos=new Set($$('details[data-k][open]').map(x=>x.dataset.k));renderResumen();renderMovs();renderDeudas();renderTrii();renderInv();renderFondo();renderQuin();$$('details[data-k]').forEach(x=>{if(abiertos.has(x.dataset.k))x.open=true});
   $('#cats').innerHTML=[...new Set(['Comida y mercado','Familia y regalos','Diezmo','Universidad y estudio','Aseo y hogar','Servicios','Celular','Transporte y viáticos','Salud','Compras personales','Salidas y domicilios','Trabajo y equipos','Pago de deudas','Ahorro','Otros gastos','Salario (quincena)','Bonos de producción','Equipo Manuel','Intereses recibidos','Otros ingresos',...D.movs.map(m=>m.categoria)])].map(c=>`<option value="${esc(c)}">`).join('')}
 
 function renderResumen(){
@@ -568,7 +604,7 @@ function renderResumen(){
     `<h3 class="grp">Tu dinero hoy</h3><div class="grid g3">`+
     kpi('En tu cuenta',fmt(saldoCuenta()),`Según tus ${D.movs.length} movimientos`,saldoCuenta()>=0?'ok':'bad')+
     kpi('En el fondo',fmt(saldoFondo()),'Guardado, sin trabajar')+
-    kpi('Trabajando',fmt(t.invertido),`Te genera ≈ ${fmt(t.pasivo)}/mes`,'ok')+
+    kpi('Trabajando',fmt(t.invertido),(triiTot().valor?`Trii ${fmt(triiTot().valor)} · `:'')+`Te genera ≈ ${fmt(t.pasivo)}/mes`,'ok')+
     kpi('Bolsa de bonos',fmt(saldoBolsa()),'Alimentación y hospedaje')+
     kpi('Lo que debes',fmt(t.deuda),`Cuotas ≈ ${fmt(t.cuotas)}/mes`,'bad')+
     kpi('Patrimonio neto',fmt(pat),'Lo que tienes − lo que debes',pat>=0?'ok':'bad')+
@@ -576,22 +612,10 @@ function renderResumen(){
     kpi('Ingresos del mes',fmt(t.ing),'','ok')+
     kpi('Egresos del mes',fmt(t.egr),'','bad')+
     kpi('Te quedó',fmt(t.neto),t.ing?`Ahorras el ${ahorro.toFixed(0)} % de lo que ganas`:'',t.neto>=0?'ok':'bad')+
-    `</div><h3 class="grp">Total acumulado${desde?' · desde '+desde:''}</h3><div class="grid g3">`+
+    `</div><h3 class="grp">Total acumulado${desde?' · desde '+desde:''}</h3><div class="grid g2">`+
     kpi('Ingreso total',fmt(hi),`${H.filter(m=>m.tipo==='ingreso').length} ingresos registrados`,'ok')+
-    kpi('Egreso total',fmt(he),`${H.filter(m=>m.tipo==='egreso').length} egresos registrados`,'bad')+
-    kpi('Diferencia',fmt(hi-he),'Ingreso total − egreso total',hi-he>=0?'ok':'bad')+`</div>`;
-  // Alertas
-  const al=[];
-  if(t.ing){
-    al.push(ahorro>=20?`<span class="ok">✔</span> Buena tasa de ahorro este mes (${ahorro.toFixed(0)} %). Lo recomendado es al menos 10–20 %.`:ahorro>=0?`<span class="warn">●</span> Ahorras el ${ahorro.toFixed(0)} % de tus ingresos; intenta llegar al 10–20 %.`:`<span class="bad">✖</span> Gastaste más de lo que ganaste este mes (${fmt(-t.neto)} de diferencia).`);
-    al.push(carga<=30?`<span class="ok">✔</span> Tus cuotas de deuda son el ${carga.toFixed(0)} % de tus ingresos (sano: menos del 30 %).`:`<span class="bad">✖</span> Tus cuotas de deuda son el ${carga.toFixed(0)} % de tus ingresos; por encima del 30 % es riesgoso.`);
-  }
-  D.inv.filter(v=>!v.devuelto).forEach(v=>{const e=estadoInv(v);
-    if(v.modo==='interes'&&e.pendiente>0.5)al.push(`<span class="warn">●</span> ${esc(v.nombre)}: tienes ${fmt(e.pendiente)} de intereses sin registrar como recibidos.`);
-    if(v.modo==='fijo'&&e.diasVenc<=30)al.push(`<span class="warn">●</span> ${esc(v.nombre)} ${e.diasVenc<0?'venció hace '+(-e.diasVenc)+' días':'vence en '+e.diasVenc+' días'}: debes recibir ${fmt(v.final)}.`)});
-  {const se=pagosSinEgreso().filter(x=>x.p.fecha>=hoy().slice(0,4)+'-01-01');if(se.length)al.push(`<span class="warn">●</span> Tienes ${se.length} pago${se.length>1?'s':''} de deudas que no ${se.length>1?'están':'está'} en tus egresos (${se.map(x=>esc(x.d.nombre)+' '+fmt(x.p.monto)).join(', ')}). Si salieron de tu cuenta, ve a Deudas → Seguimiento y toca "Registrar egreso".`)}
-  D.deudas.forEach(d=>{const e=estadoDeuda(d);if(e.saldo>0.5&&d.tasa>=2.5)al.push(`<span class="warn">●</span> ${esc(d.nombre)} tiene una tasa alta (${d.tasa} % mensual). Considera pagarla primero.`)});
-  $('#alertas').innerHTML=`<h2>¿Cómo voy?</h2>`+(al.length?al.map(a=>`<div style="margin:6px 0">${a}</div>`).join(''):'<p class="hint">Registra ingresos y egresos para ver recomendaciones.</p>');
+    kpi('Egreso total',fmt(he),`${H.filter(m=>m.tipo==='egreso').length} egresos registrados`,'bad')+`</div>`;
+  $('#alertas').innerHTML=salud();
 
   // Gráfico mensual
   const meses=[];for(let k=11;k>=0;k--){const d=new Date(mes+'-15');d.setMonth(d.getMonth()-k);meses.push(d.toISOString().slice(0,7))}
@@ -609,7 +633,6 @@ function renderResumen(){
   let acc=0;const A=meses.map((m,i)=>acc+=I[i]-E[i]);
   chart('chAcum',{type:'line',data:{labels:meses.map(mesTxt),datasets:[{label:'Ahorro acumulado',data:A,borderColor:css('--pri'),backgroundColor:css('--pri')+'33',fill:true,tension:.3}]},options:{maintainAspectRatio:false,scales:{x:ax,y:axY},plugins:{legend:{display:false},tooltip:tt}}});
   // Patrimonio
-  chart('chPat',{type:'bar',data:{labels:['Dinero trabajando','Deudas'],datasets:[{data:[t.invertido,t.deuda],backgroundColor:[css('--ok'),css('--bad')]}]},options:{indexAxis:'y',maintainAspectRatio:false,scales:{x:axY,y:ax},plugins:{legend:{display:false},tooltip:tt}}});
 }
 
 function netoMovs(){return D.movs.reduce((s,m)=>s+(m.tipo==='ingreso'?m.monto:-m.monto),0)}
@@ -618,7 +641,7 @@ function desgloseCuenta(){const I=D.movs.filter(m=>m.tipo==='ingreso').reduce((s
 function saldoCuenta(){return ((D.cuenta&&D.cuenta.inicial)||0)+netoMovs()}
 $('#fCta').onsubmit=e=>{e.preventDefault();const real=+e.target.real.value;D.cuenta={inicial:real-netoMovs()};e.target.reset();save();alert('Listo: el saldo de tu cuenta quedó en '+fmt(real)+'. Desde ahora se mueve solo con cada ingreso y egreso.')};
 function renderMovs(){
-  const sc=saldoCuenta();$('#saldoCta').textContent=fmt(sc);$('#saldoDes').textContent=desgloseCuenta();$('#saldoCta').className='v '+(sc>=0?'ok':'bad');
+  const sc=saldoCuenta();$('#saldoCta').textContent=fmt(sc);$('#saldoDes').textContent=desgloseCuenta();$('#saldoCta').className=sc>=0?'ok':'bad';
   const mes=$('#movMes').value,tp=$('#movTipo').value;
   const L=D.movs.filter(m=>(!mes||mesDe(m.fecha)===mes)&&(!tp||m.tipo===tp)).sort((a,b)=>b.fecha.localeCompare(a.fecha));
   {const Lr=L.filter(m=>!m.traslado),i=Lr.filter(m=>m.tipo==='ingreso').reduce((x,m)=>x+m.monto,0),e=Lr.filter(m=>m.tipo==='egreso').reduce((x,m)=>x+m.monto,0);
@@ -630,7 +653,7 @@ function renderMovs(){
 function renderDeudas(){
   const L=D.deudas.map(d=>({d,e:estadoDeuda(d)}));
   const act=L.filter(x=>x.e.saldo>0.5);
-  $('#kDeu').innerHTML=kpi('Saldo total pendiente',fmt(act.reduce((s,x)=>s+x.e.saldo,0)),'',"bad")+kpi('Cuotas mensuales',fmt(act.reduce((s,x)=>s+x.e.cuota,0)))+kpi('Intereses pagados (histórico)',fmt(L.reduce((s,x)=>s+x.e.intPag,0)),'','warn')+kpi('Créditos activos',act.length);
+  $('#kDeu').innerHTML=kpi('Saldo total pendiente',fmt(act.reduce((s,x)=>s+x.e.saldo,0)),'',"bad")+kpi('Cuotas mensuales',fmt(act.reduce((s,x)=>s+x.e.cuota,0)))+kpi('Intereses pagados (histórico)',fmt(L.reduce((s,x)=>s+x.e.intPag,0)),'','warn')+(()=>{const P=promedios(),c=act.reduce((s,x)=>s+x.e.cuota,0),k=P.ing?c/P.ing*100:0;return kpi('Carga de deudas',P.ing?k.toFixed(0)+' %':'—','De tu ingreso promedio · sano: hasta 30 %',k<=30?'ok':k<=40?'warn':'bad')})();
   $('#lDeu').innerHTML=L.length?L.sort((a,b)=>b.e.saldo-a.e.saldo).map(({d,e})=>`<div class="item">
     <div class="row" style="justify-content:space-between"><h3>${esc(d.nombre)} <span class="tag">${esc(d.tipo)}</span> ${e.saldo<=0.5?'<span class="tag ok">Pagado</span>':''}</h3><div class="row"><button class="btn sm sec" onclick="editar('deuda','${d.id}')">✎ Editar</button><button class="btn sm del" onclick="delDeu('${d.id}')">Eliminar</button></div></div>
     <div class="hint" style="margin:4px 0">${esc(d.entidad)} · Prestado ${fmt(d.monto)} · ${d.tasa} % mensual · ${d.cuotas} cuotas de ${fmt(e.cuota)}${e.proxima&&e.saldo>0.5?' · Próximo pago '+e.proxima:''}</div>
@@ -810,6 +833,104 @@ document.documentElement.dataset.theme=temaActual();
 $('#temas').innerHTML=TEMAS.map(([k,n,c])=>`<button type="button" class="tema" data-t="${k}"><div class="sw">${c.map(x=>`<i style="background:${x}"></i>`).join('')}</div>${n}</button>`).join('');
 $$('.tema').forEach(b=>b.onclick=()=>ponerTema(b.dataset.t));
 $('#bTema').onclick=()=>{ponerTema(temaActual());$('#dTema').showModal()};$('#tmOk').onclick=()=>$('#dTema').close();
+// ---------- Trii (bolsa de valores) ----------
+function TR(){if(!D.trii)D.trii={tasa:0,efectivoCOP:0,efectivoUSD:0,pos:[],aportes:[],hist:[],act:''};const t=D.trii;t.pos=t.pos||[];t.aportes=t.aportes||[];t.hist=t.hist||[];return t}
+const fmtU=n=>new Intl.NumberFormat('es-CO',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:2}).format(n||0);
+const fmtM=(n,m)=>m==='USD'?fmtU(n):fmt(n);
+function triiTot(){const t=D.trii;if(!t)return{valor:0,aportado:0,gan:0,pct:0};const tasa=+t.tasa||0;let cop=+t.efectivoCOP||0,usd=+t.efectivoUSD||0;
+  (t.pos||[]).forEach(p=>{const v=(+p.cant||0)*(+p.precio||0);if(p.mon==='USD')usd+=v;else cop+=v});
+  const valor=cop+usd*tasa,aportado=(t.aportes||[]).reduce((s,a)=>s+(+a.monto||0),0),gan=valor-aportado;
+  return{valor,aportado,gan,pct:aportado?gan/aportado*100:0,cop,usd}}
+function triiFoto(){const t=TR();t.act=hoy();const v=Math.round(triiTot().valor);t.hist=t.hist.filter(h=>h.fecha!==t.act);t.hist.push({fecha:t.act,valor:v});if(t.hist.length>400)t.hist.shift()}
+function renderTrii(){const t=TR(),x=triiTot(),tasa=+t.tasa||0;
+  const dias=t.act?Math.round((new Date(hoy())-new Date(t.act))/864e5):null;
+  $('#triiAct').innerHTML=t.act?(dias>7?`<span class="warn">Precios de hace ${dias} días</span>`:`Precios del ${t.act}`):'';
+  $('#kTrii').innerHTML=kpi('Valor hoy',fmt(x.valor),x.usd?`${fmtU(x.usd)} en EE. UU.`:'')+
+    kpi('Lo que has puesto',fmt(x.aportado),`${t.aportes.length} ${t.aportes.length===1?'aporte':'aportes'}`)+
+    kpi(x.gan>=0?'Vas ganando':'Vas perdiendo',fmt(Math.abs(x.gan)),x.aportado?`${x.gan>=0?'+':'−'}${Math.abs(x.pct).toFixed(1)} % sobre lo que pusiste`:'',x.gan>=0?'ok':'bad')+
+    kpi('Dólar hoy',tasa?fmt(tasa):'—','Pesos por cada dólar');
+  const inp=(id,c,v,w,ex='')=>`<input type="number" step="any" style="text-align:right;min-width:${w}px" value="${v}" onchange="triiSet('${id}','${c}',this.value)" ${ex}>`;
+  const rows=t.pos.map(p=>{const cant=+p.cant||0,val=cant*(+p.precio||0),gan=cant*((+p.precio||0)-(+p.costo||0)),pc=p.costo?(p.precio/p.costo-1)*100:0,valCOP=p.mon==='USD'?val*tasa:val;
+    return `<tr><td data-l="Acción"><input value="${esc(p.ticker||'')}" placeholder="Ej: VOO" style="min-width:80px;text-transform:uppercase" onchange="triiSet('${p.id}','ticker',this.value)"></td>
+      <td data-l="Mercado"><select onchange="triiSet('${p.id}','mon',this.value)" style="min-width:90px"><option value="USD" ${p.mon==='USD'?'selected':''}>EE. UU.</option><option value="COP" ${p.mon!=='USD'?'selected':''}>Colombia</option></select></td>
+      <td data-l="Cantidad" class="n">${inp(p.id,'cant',p.cant,90)}</td><td data-l="Precio de compra" class="n">${inp(p.id,'costo',p.costo,100)}</td><td data-l="Precio hoy" class="n">${inp(p.id,'precio',p.precio,100)}</td>
+      <td data-l="Vale (en pesos)" class="n"><b>${fmt(valCOP)}</b>${p.mon==='USD'?`<div class="hint" style="margin:0">${fmtU(val)}</div>`:''}</td>
+      <td data-l="Ganancia" class="n ${gan>=0?'ok':'bad'}">${gan>=0?'+':'−'}${fmtM(Math.abs(gan),p.mon)}<div style="font-size:12px">${pc>=0?'+':''}${pc.toFixed(1)} %</div></td>
+      <td data-l="" class="n"><button class="btn sm del" title="Quitar" onclick="triiDel('${p.id}')">✕</button></td></tr>`}).join('');
+  $('#tTrii').innerHTML=`<tr><th>Acción</th><th>Mercado</th><th class="n">Cantidad</th><th class="n">Precio de compra</th><th class="n">Precio hoy</th><th class="n">Vale (en pesos)</th><th class="n">Ganancia</th><th></th></tr>`+
+    (rows||'<tr><td colspan="8" class="hint">Aún no tienes acciones registradas. Toca "+ Agregar acción" o pega un código de Claude.</td></tr>')+
+    '';
+  $('#triiEf').innerHTML=`<label>Efectivo en Trii (pesos)${inp('ef','efectivoCOP',t.efectivoCOP||0,0)}</label><label>Efectivo en Trii (dólares)${inp('ef','efectivoUSD',t.efectivoUSD||0,0)}</label><label>Dólar hoy (pesos por US$)${inp('ef','tasa',tasa||'',0,'placeholder="Ej: 3900"')}</label>`;
+  const A=[...t.aportes].sort((a,b)=>b.fecha.localeCompare(a.fecha));
+  $('#tTriiAp').innerHTML=A.length?'<tr><th>Fecha</th><th>Detalle</th><th class="n">Valor</th><th></th></tr>'+A.map(a=>`<tr><td>${a.fecha}</td><td>${esc(a.desc||'')}</td><td class="n ${a.monto>=0?'':'bad'}">${a.monto>=0?'+':'−'}${fmt(Math.abs(a.monto))}</td><td class="n"><button class="btn sm del" onclick="triiDelAp('${a.id}')">✕</button></td></tr>`).join(''):'<tr><td class="hint">Sin aportes registrados.</td></tr>'}
+function triiSet(id,c,v){const t=TR();if(id==='ef'){t[c]=+v||0}else{const p=t.pos.find(x=>x.id===id);if(!p)return;p[c]=c==='ticker'?String(v).trim().toUpperCase():c==='mon'?v:(+v||0)}triiFoto();save()}
+function triiDel(id){const t=TR(),p=t.pos.find(x=>x.id===id);if(!p||!confirm(`¿Quitar ${p.ticker||'esta acción'} de la lista?`))return;t.pos=t.pos.filter(x=>x.id!==id);triiFoto();save()}
+function triiDelAp(id){const t=TR(),a=t.aportes.find(x=>x.id===id);if(!a||!conf())return;quitarLink(a);t.aportes=t.aportes.filter(x=>x.id!==id);save()}
+function triiAporte(fecha,monto,org,desc,ext){const t=TR(),ap=monto>=0,a={id:uid(),fecha,monto,desc:desc||(ap?'Aporte a Trii':'Retiro de Trii')};if(ext)a.ext=ext;
+  if(org==='cuenta'){const m={id:uid(),tipo:ap?'egreso':'ingreso',fecha,monto:Math.abs(monto),categoria:'Inversión Trii',desc:a.desc,traslado:true};D.movs.push(m);a.movId=m.id}
+  if(org==='fondo'){D.fondo=D.fondo||[];const f={id:uid(),fecha,monto:-monto,desc:ap?'A Trii':'Desde Trii'};D.fondo.push(f);a.fondoId=f.id}
+  t.aportes.push(a);return a}
+$('#triiAdd').onclick=()=>{TR().pos.push({id:uid(),ticker:'',mon:'USD',cant:0,costo:0,precio:0});save();setTimeout(()=>{const r=$$('#tTrii tr');const i=r[r.length-2]&&r[r.length-2].querySelector('input');if(i)i.focus()},50)};
+$('#fTrii').onsubmit=e=>{e.preventDefault();const x=fd(e.target),v=+x.monto||0;if(!v)return;triiAporte(x.fecha,x.tipo==='ap'?v:-v,x.org);e.target.reset();e.target.fecha.value=hoy();save();aviso(x.tipo==='ap'?`Aporte de ${fmt(v)} a Trii guardado`:`Retiro de ${fmt(v)} de Trii guardado`)};
+$('#triiPaste').onclick=()=>{let d;try{d=JSON.parse($('#triiTxt').value.trim());d=d.trii||d;if(!Array.isArray(d.pos))throw 0}catch(_){return alert('Ese código no es válido. Cópialo completo, desde { hasta }.')}
+  const t=TR();t.tasa=+d.tasa||t.tasa;t.efectivoCOP=+d.efectivoCOP||0;t.efectivoUSD=+d.efectivoUSD||0;
+  t.pos=d.pos.map(p=>({id:uid(),ticker:String(p.ticker||'').toUpperCase(),mon:p.mon==='COP'?'COP':'USD',cant:+p.cant||0,costo:+p.costo||0,precio:+p.precio||0}));
+  const nuevos=(d.aportes||[]).filter(a=>!t.aportes.some(b=>b.ext&&b.ext===String(a.ext)));
+  if(nuevos.length){const tot=nuevos.reduce((s,a)=>s+(+a.monto||0),0);
+    const desc=confirm(`El código trae ${nuevos.length} ${nuevos.length===1?'aporte':'aportes'} por ${fmt(tot)}.\n\n¿Lo descuento de tu cuenta?\n• Acepta si AÚN NO lo registraste en Ingresos y egresos.\n• Cancela si ya lo anotaste como gasto (en ese caso, borra ese gasto en Ingresos y egresos para que no cuente como gasto del mes).`);
+    nuevos.forEach(a=>triiAporte(a.fecha,+a.monto||0,desc?'cuenta':'',a.desc,String(a.ext||'')))}
+  triiFoto();if(d.fecha)t.act=d.fecha;$('#triiTxt').value='';save();aviso('Trii actualizado: vale '+fmt(triiTot().valor))};
+
+// ---------- Salud financiera y recomendaciones ----------
+function promedios(){const m0=hoy().slice(0,7),ms=[];for(let k=1;k<=6&&ms.length<3;k++){const d=new Date(m0+'-15');d.setMonth(d.getMonth()-k);const t=totales(d.toISOString().slice(0,7));if(t.ing>0)ms.push(t)}
+  if(!ms.length)ms.push(totales(m0));const n=ms.length;return{ing:ms.reduce((s,t)=>s+t.ing,0)/n,egr:ms.reduce((s,t)=>s+t.egr,0)/n,n}}
+function salud(){const P=promedios(),T=totales(hoy().slice(0,7)),ing=P.ing,egr=P.egr;
+  if(!ing)return '<h2>Salud financiera</h2><p class="hint">Registra tus ingresos y egresos para ver cómo vas y recibir recomendaciones.</p>';
+  const act=D.deudas.map(d=>({d,e:estadoDeuda(d)})).filter(x=>x.e.saldo>0.5);
+  const cuotas=act.reduce((s,x)=>s+Math.min(x.e.cuota,x.e.saldo*(1+x.d.tasa/100)),0),deuda=act.reduce((s,x)=>s+x.e.saldo,0);
+  const carga=cuotas/ing*100,fondo=saldoFondo(),colchon=Math.max(0,saldoCuenta())+fondo,meses=egr?colchon/egr:0,ahorro=(ing-egr)/ing*100,mDeuda=deuda/ing,tr=triiTot();
+  const ind=[['Cuotas de deudas',`${carga.toFixed(0)} % de tu ingreso`,carga<=30?0:carga<=40?1:2,'Sano: hasta 30 %'],
+    ['Colchón de emergencia',`${meses.toFixed(1)} meses de gastos`,meses>=3?0:meses>=1?1:2,'Meta: 3 a 6 meses'],
+    ['Te queda cada mes',`${ahorro.toFixed(0)} % de tu ingreso`,ahorro>=10?0:ahorro>=0?1:2,'Meta: al menos 10 %'],
+    ['Deuda total',`${mDeuda.toFixed(1)} meses de ingreso`,mDeuda<=6?0:mDeuda<=12?1:2,'Sano: menos de 6 meses']];
+  const score=Math.round(ind.reduce((s,x)=>s+[100,55,15][x[2]],0)/ind.length),lab=score>=80?['Muy bien','ok','--ok']:score>=55?['Con cuidado','warn','--warn']:['Necesita atención','bad','--bad'];
+  const R=[],add=(ic,t)=>R.push(`<li><span class="ic">${ic}</span><span>${t}</span></li>`);
+  const conTasa=act.filter(x=>x.d.tasa>0).sort((a,b)=>b.d.tasa-a.d.tasa),top=conTasa[0],ea=t=>((Math.pow(1+t/100,12)-1)*100).toFixed(1);
+  // 1. Deudas vs ingresos
+  if(carga>40)add('🔴',`<b>Estás excedida con tus deudas.</b> Pagas ${fmt(cuotas)} al mes en cuotas, el ${carga.toFixed(0)} % de lo que ganas en promedio (${fmt(ing)}). No tomes créditos nuevos hasta bajar de 30 %.`);
+  else if(carga>30)add('🟡',`Tus cuotas son el ${carga.toFixed(0)} % de tu ingreso: estás en el límite. Evita créditos nuevos por ahora.`);
+  else if(act.length)add('🟢',`Tus cuotas son el ${carga.toFixed(0)} % de tu ingreso: estás en un nivel sano.`);
+  const fin=act.filter(x=>x.e.cuota>0).map(x=>({...x,n:Math.ceil(x.e.saldo/x.e.cuota)})).sort((a,b)=>a.n-b.n)[0];
+  if(fin&&carga>30)add('📅',`Cuando termines de pagar <b>${esc(fin.d.nombre)}</b> (te ${fin.n===1?'falta 1 cuota':'faltan '+fin.n+' cuotas'}) liberas ${fmt(fin.e.cuota)} al mes. Usa ese dinero para abonar a otra deuda, no para gastar más.`);
+  const libre=0.3*ing-cuotas;
+  add('💳',libre>0?`Si necesitas un crédito nuevo, la cuota máxima sana sería <b>${fmt(libre)}</b> al mes.`:`Hoy no tienes espacio para cuotas nuevas: tendrías que bajar ${fmt(-libre)} de cuotas para llegar al 30 %.`);
+  if(top)add('🎯',`Si te sobra dinero, abona primero a <b>${esc(top.d.nombre)}</b>: es la que más interés te cobra (${top.d.tasa} % mensual ≈ ${ea(top.d.tasa)} % al año).`);
+  // 2. Colchón y dinero quieto
+  const sobra=colchon-3*egr;
+  if(meses<1)add('🛟',`Tu colchón alcanza para ${meses.toFixed(1)} meses de gastos. Antes de invertir más, junta al menos ${fmt(egr)} (1 mes de gastos) en tu fondo.`);
+  if(fondo>0&&sobra>0){const m=Math.min(fondo,sobra);add('💤',top?`Tienes ${fmt(fondo)} quietos en el fondo. Si abonas ${fmt(m)} a ${esc(top.d.nombre)}, te ahorras cerca de ${fmt(m*top.d.tasa/100)} de intereses al mes (y conservas 3 meses de gastos de colchón).`:`Tienes ${fmt(fondo)} quietos en el fondo sin rendir. Deja 3 meses de gastos como colchón y pon ${fmt(m)} en algo que rinda, como un CDT.`)}
+  // 3. Inversiones
+  D.inv.filter(v=>!v.devuelto).forEach(v=>{const e=estadoInv(v);
+    if(v.modo==='interes'&&e.pendiente>0.5)add('⏳',`${esc(v.nombre)}: tienes ${fmt(e.pendiente)} de intereses sin registrar. Confirma que te estén pagando y regístralos en Inversiones.`);
+    if(v.modo==='fijo'&&e.diasVenc<=30)add('📆',`${esc(v.nombre)} ${e.diasVenc<0?'venció hace '+(-e.diasVenc)+' días':'vence en '+e.diasVenc+' días'}: debes recibir ${fmt(v.final)}.`)});
+  const mejor=D.inv.filter(v=>!v.devuelto).map(v=>({v,r:estadoInv(v).rentMes})).sort((a,b)=>b.r-a.r)[0];
+  if(mejor&&top)add(mejor.r>top.d.tasa?'📈':'⚖️',mejor.r>top.d.tasa?`${esc(mejor.v.nombre)} te rinde ${mejor.r.toFixed(2)} % mensual, más que lo que te cobra tu deuda más cara (${top.d.tasa} %). Mantenerlo tiene sentido.`:`${esc(mejor.v.nombre)} te rinde ${mejor.r.toFixed(2)} % mensual, menos que lo que te cobra ${esc(top.d.nombre)} (${top.d.tasa} %). Cuando te devuelvan ese dinero, conviene usarlo para pagar esa deuda.`);
+  if(tr.aportado>0||tr.valor>0){add('🏦',`En <b>Trii</b> has puesto ${fmt(tr.aportado)} y hoy vale ${fmt(tr.valor)} (${tr.gan>=0?'+':'−'}${fmt(Math.abs(tr.gan))}, ${tr.pct>=0?'+':''}${tr.pct.toFixed(1)} %). La bolsa sube y baja: pon ahí solo dinero que no vas a necesitar en 3 a 5 años, y mejor poco a poco cada mes que todo de una vez.`);
+    if(top&&top.d.tasa>=1&&carga>30)add('💡',`Mientras tengas deudas que cobran ${top.d.tasa} % mensual (${ea(top.d.tasa)} % al año), cada peso que abones ahí es una ganancia segura, mayor a lo que normalmente rinde la bolsa. Prioriza pagar antes de aumentar lo que pones en Trii.`);
+    const t=D.trii,d=t&&t.act?Math.round((new Date(hoy())-new Date(t.act))/864e5):0;if(d>7)add('🔄',`Los precios de Trii son de hace ${d} días. Actualízalos en Inversiones para ver tu ganancia real.`)}
+  // 4. Gastos del mes
+  const m0=hoy().slice(0,7),cat={},prev={};T.delMes.filter(m=>m.tipo==='egreso'&&m.categoria!=='Pago de deudas').forEach(m=>cat[m.categoria]=(cat[m.categoria]||0)+m.monto);
+  for(let k=1;k<=3;k++){const d=new Date(m0+'-15');d.setMonth(d.getMonth()-k);totales(d.toISOString().slice(0,7)).delMes.filter(m=>m.tipo==='egreso').forEach(m=>prev[m.categoria]=(prev[m.categoria]||0)+m.monto/3)}
+  const alza=Object.entries(cat).map(([c,v])=>({c,v,p:prev[c]||0})).filter(x=>x.p>0&&x.v>x.p*1.25&&x.v-x.p>100000).sort((a,b)=>(b.v-b.p)-(a.v-a.p))[0];
+  if(alza)add('🛒',`Este mes llevas ${fmt(alza.v)} en <b>${esc(alza.c)}</b>, ${((alza.v/alza.p-1)*100).toFixed(0)} % más que tu promedio (${fmt(alza.p)}).`);
+  if(T.ing&&T.neto<0)add('⚠️',`Este mes has gastado ${fmt(-T.neto)} más de lo que te ha entrado.`);
+  {const se=pagosSinEgreso().filter(x=>x.p.fecha>=hoy().slice(0,4)+'-01-01');if(se.length)add('🧾',`Tienes ${se.length} ${se.length>1?'pagos':'pago'} de deudas que no ${se.length>1?'están':'está'} en tus egresos (${se.map(x=>esc(x.d.nombre)+' '+fmt(x.p.monto)).join(', ')}). Si salieron de tu cuenta, ve a Deudas → Seguimiento y toca "Registrar egreso".`)}
+  return `<div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Salud financiera</h2>
+    <div class="score"><div class="meter"><i style="width:${score}%;background:var(${lab[2]})"></i></div><b class="${lab[1]}">${score}</b><span class="hint" style="margin:0">/100 · ${lab[0]}</span></div></div>
+    <div class="sal">${ind.map(([n,v,e,h])=>`<div><div class="n"><span class="dot d${e}"></span>${n}</div><div class="x">${v}</div><div class="h">${h}</div></div>`).join('')}</div>
+    <h3 class="grp">Recomendaciones para ti</h3><ul class="rec">${R.join('')}</ul>
+    <p class="hint" style="margin-top:10px">Calculado con el promedio de tus últimos ${P.n} ${P.n===1?'mes':'meses'} completos: entran ${fmt(ing)} y salen ${fmt(egr)} al mes.</p>`}
+
 // ---------- Acciones ----------
 const fd=f=>Object.fromEntries(new FormData(f));
 $('#fMov').onsubmit=e=>{e.preventDefault();const x=fd(e.target);D.movs.push({id:uid(),tipo:x.tipo,fecha:x.fecha,monto:+x.monto,categoria:x.categoria.trim(),desc:x.desc});e.target.reset();e.target.fecha.value=hoy();save()};
@@ -846,9 +967,10 @@ const conf=()=>confirm('¿Seguro que quieres eliminarlo?');
 function ligados(id){const L=[];D.deudas.forEach(d=>d.pagos.forEach(p=>{if(p.movId===id)L.push('el pago de "'+d.nombre+'"')}));
   D.inv.forEach(v=>v.cobros.forEach(c=>{if(c.movId===id)L.push('el pago recibido de "'+v.nombre+'"')}));
   (D.fondo||[]).forEach(f=>{if(f.movId===id)L.push('el movimiento del fondo')});
+  ((D.trii&&D.trii.aportes)||[]).forEach(a=>{if(a.movId===id)L.push('un aporte a Trii')});
   Object.values(Q().periodos).forEach(P=>Object.values(P.pagos||{}).forEach(x=>{if(x.movId===id)L.push('la marca de pagado en Quincena')}));return L}
 function soltar(id){D.deudas.forEach(d=>d.pagos=d.pagos.filter(p=>p.movId!==id));D.inv.forEach(v=>{v.cobros=v.cobros.filter(c=>c.movId!==id);if(v.movIds)v.movIds=v.movIds.filter(x=>x!==id)});
-  D.fondo=(D.fondo||[]).filter(f=>f.movId!==id);
+  D.fondo=(D.fondo||[]).filter(f=>f.movId!==id);if(D.trii)D.trii.aportes=D.trii.aportes.filter(a=>a.movId!==id);
   Object.values(Q().periodos).forEach(P=>{Object.keys(P.pagos||{}).forEach(k=>{if(P.pagos[k].movId===id)delete P.pagos[k]});if(P.reg&&P.reg.movIds)P.reg.movIds=P.reg.movIds.filter(x=>x!==id)})}
 function delMov(id){const L=ligados(id);if(!confirm(L.length?`Este movimiento también está conectado con: ${[...new Set(L)].join(' y ')}. Si lo eliminas, eso también se quita para que todo cuadre. ¿Eliminar?`:'¿Seguro que quieres eliminarlo?'))return;
   D.movs=D.movs.filter(m=>m.id!==id);soltar(id);save()}
@@ -880,7 +1002,7 @@ const pct=v=>{v=+v||0;return v>0&&v<1?+(v*100).toFixed(4):v};
 $('#bXls').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
   try{const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});
     const hoja=n=>wb.Sheets[n]?XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true}).slice(1).filter(r=>r[0]!==undefined&&r[0]!==''):[];
-    const N={movs:[],deudas:[],inv:[],cuenta:{inicial:0},fondo:D.fondo||[],bolsa:D.bolsa||[],quincena:D.quincena||null};
+    const N={movs:[],deudas:[],inv:[],cuenta:{inicial:0},fondo:D.fondo||[],bolsa:D.bolsa||[],quincena:D.quincena||null,trii:D.trii||null};
     try{const v=wb.Sheets['Resumen']&&wb.Sheets['Resumen']['B4'];if(v&&typeof v.v==='number')N.cuenta.inicial=v.v}catch(_){}
     hoja('Movimientos').forEach(r=>{if(!(+r[4]))return;N.movs.push({id:uid(),fecha:serial(r[0]),tipo:String(r[1]).toLowerCase()==='ingreso'?'ingreso':'egreso',categoria:String(r[2]||'Otros'),desc:String(r[3]||''),monto:+r[4]})});
     hoja('Deudas').forEach(r=>N.deudas.push({id:uid(),nombre:String(r[0]),tipo:String(r[1]||'Otro'),entidad:String(r[2]||''),monto:+r[3]||0,tasa:pct(r[4]),cuotas:+r[5]||1,cuota:+r[6]||0,inicio:serial(r[7])||hoy(),dia:+r[8]||null,pagos:[]}));
@@ -891,7 +1013,7 @@ $('#bXls').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)
     if(confirm(`Encontré ${N.movs.length} movimientos, ${N.deudas.length} deudas y ${N.inv.length} inversiones. Esto reemplaza tus datos actuales. ¿Continuar?`)){D=N;save();go('resumen')}
   }catch(x){alert('No pude leer el Excel: '+x.message)}};
 $('#bClr').onclick=()=>{if(confirm('Se borrarán TODOS tus datos. ¿Descargaste un respaldo?')){D={movs:[],deudas:[],inv:[],cuenta:{inicial:0}};save()}};
-$('#bDemo').onclick=()=>{if(D.movs.length&&!confirm('Esto reemplaza tus datos actuales. ¿Continuar?'))return;D=demo();save();go('resumen')};
+
 
 function demo(){
   const movs=[],m0=new Date();const f=(k,d)=>{const x=new Date(m0.getFullYear(),m0.getMonth()-k,d);return x.toISOString().slice(0,10)};
@@ -909,7 +1031,7 @@ function demo(){
 }
 
 // ---------- Navegación / inicio ----------
-const SEC={resumen:['Resumen','Cómo van tus finanzas este mes, de un vistazo.'],quin:['Mi quincena','Marca tus gastos fijos a medida que los pagas y registra tu pago.'],movs:['Ingresos y egresos','Todo lo que entra y sale de tu cuenta.'],deudas:['Créditos y deudas','Lo que debes, cuánto te falta y tus próximos pagos.'],inv:['Dinero trabajando','Tu fondo guardado y el dinero que tienes prestado o invertido.'],datos:['Respaldo y seguridad','Guarda tus datos en Drive, descarga respaldos y cambia tu contraseña.']};
+const SEC={resumen:['Resumen','Cómo van tus finanzas este mes, de un vistazo.'],quin:['Mi quincena','Marca tus gastos fijos a medida que los pagas y registra tu pago.'],movs:['Ingresos y egresos','Todo lo que entra y sale de tu cuenta.'],deudas:['Créditos y deudas','Lo que debes, cuánto te falta y tus próximos pagos.'],inv:['Inversiones','Trii, el dinero que tienes prestado y tu fondo.'],datos:['Respaldo y seguridad','Guarda tus datos en Drive, descarga respaldos y cambia tu contraseña.']};
 function go(s){$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.s===s));$$('main section').forEach(x=>x.classList.toggle('on',x.id===s));
   $('#secTit').textContent=SEC[s][0];$('#secDesc').textContent=SEC[s][1];scrollTo({top:0});try{localStorage.setItem('mfTab',s)}catch(_){}}
 const CATS_I=['Salario (quincena)','Bonos de producción','Equipo Manuel','Intereses recibidos','Otros ingresos'];
@@ -922,7 +1044,7 @@ $('#dQuick').addEventListener('close',()=>{if($('#dQuick').returnValue!=='ok')re
 $('#nav').onclick=e=>{const b=e.target.closest('button[data-s]');if(b)go(b.dataset.s)};
 $('#mesSel').value=hoy().slice(0,7);$('#movMes').value=hoy().slice(0,7);
 $('#mesSel').onchange=renderResumen;$('#movMes').onchange=renderMovs;$('#movTipo').onchange=renderMovs;
-['#fMov [name=fecha]','#fDeu [name=inicio]','#fInv [name=inicio]','#fFondo [name=fecha]','#fBolsa [name=fecha]'].forEach(s=>$(s).value=hoy());
+['#fMov [name=fecha]','#fDeu [name=inicio]','#fInv [name=inicio]','#fFondo [name=fecha]','#fTrii [name=fecha]','#fBolsa [name=fecha]'].forEach(s=>$(s).value=hoy());
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',renderResumen);
 setModo('login');if(/access_token|error/.test(location.hash)){const ok=!location.hash.includes('error');history.replaceState(null,'',location.pathname);$('#lgMsg').textContent=ok?'✔ Correo confirmado. Ya puedes iniciar sesión.':'El enlace de confirmación no es válido o venció.'}
 if(!sb){$('#lgErr').textContent='Falta configurar la conexión con Supabase.';$('#lgBtn').disabled=true}
