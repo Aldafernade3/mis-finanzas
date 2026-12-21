@@ -208,7 +208,7 @@ ul.rec{list-style:none;padding:0;margin:6px 0 0}ul.rec li{display:flex;gap:10px;
 ul.rec li:first-child{border-top:0}ul.rec .ic{flex:0 0 22px;text-align:center}
 textarea{width:100%;background:var(--inp);border:1px solid var(--line2);border-radius:10px;padding:9px;color:var(--txt);font:inherit;font-size:13px}
 .saldo-l{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}.saldo-l b{font-size:24px;font-weight:600;letter-spacing:-.02em}
-@media (max-width:760px){#tTrii tr:first-child{display:none}#tTrii tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line)}#tTrii td{border:0;padding:2px 0;text-align:left!important}#tTrii td[data-l]::before{content:attr(data-l);display:block;font-size:11px;color:var(--mut);margin-bottom:2px}#tTrii td input,#tTrii td select{min-width:0!important;width:100%}#tTrii td[colspan]{grid-column:1/-1}#cTrii .scroll{overflow:visible}.sal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){#tTrii tr:first-child{display:none}#tTrii tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line)}#tTrii td{border:0;padding:2px 0;text-align:left!important}#tTrii td[data-l]::before{content:attr(data-l);display:block;font-size:11px;color:var(--mut);margin-bottom:2px}#tTrii td input,#tTrii td select{min-width:0!important;width:100%}#tTrii td[colspan]{grid-column:1/-1}#cTrii .scroll.pos{overflow:visible}.sal{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .item.fin{opacity:.7}
 .tema{border:1px solid var(--line2);border-radius:14px;padding:10px;cursor:pointer;background:transparent;color:var(--txt);text-align:left;font:inherit;font-size:13px}
 .tema.on{border-color:var(--txt);box-shadow:0 0 0 1px var(--txt)}
@@ -327,7 +327,12 @@ textarea{width:100%;background:var(--inp);border:1px solid var(--line2);border-r
     <div class="row" style="justify-content:space-between;align-items:baseline"><h2 style="margin:0">Trii · bolsa de valores</h2><span class="hint" style="margin:0" id="triiAct"></span></div>
     <p class="hint">Tus acciones y ETF en Trii. Cambia el <b>precio de hoy</b> de cada una (lo ves en la app de Trii) y la app calcula cuánto vas ganando. Lo que pongas en Trii no cuenta como gasto: es dinero que sigue siendo tuyo.</p>
     <div class="grid" id="kTrii"></div>
-    <div class="scroll"><table class="tbl qtbl" id="tTrii"></table></div>
+    <div class="charts" style="grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));margin-top:4px">
+      <div class="card" style="height:auto;display:block"><h2>¿De dónde sale tu resultado?</h2><div id="triiRes"></div></div>
+      <div class="card" style="height:300px"><h2>Cómo ha cambiado tu inversión</h2><div id="triiNoCh" class="hint"></div><canvas id="chTrii"></canvas></div>
+    </div>
+    <h3 class="grp">Tus acciones</h3>
+    <div class="scroll pos"><table class="tbl qtbl" id="tTrii"></table></div>
     <div class="row" style="margin-top:10px"><button class="btn sm sec" id="triiAdd">+ Agregar acción</button></div>
     <div id="triiEf" class="grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:12px"></div>
     <details data-k="triiAp"><summary>Pasar o sacar dinero de Trii</summary>
@@ -340,6 +345,13 @@ textarea{width:100%;background:var(--inp);border:1px solid var(--line2);border-r
       </form>
       <div class="scroll"><table class="tbl" id="tTriiAp"></table></div>
     </details>
+    <div class="card" style="margin-top:14px;background:var(--item)">
+      <div class="row" style="justify-content:space-between;align-items:flex-end"><h2 style="margin:0">¿Cuánto podrías tener?</h2>
+        <label style="max-width:230px">Si cada mes pones (pesos)<input type="number" id="triiMes" step="any" min="0" placeholder="Ej: 100000"></label></div>
+      <div class="scroll"><table class="tbl" id="tTriiProy"></table></div>
+      <p class="hint" style="margin-bottom:0">Son estimaciones, no promesas. El S&amp;P 500 (lo que sigue VOO) ha subido en promedio cerca de 10 % al año en periodos largos, pero hay años en que baja 20 % o más. Por eso se muestran tres escenarios.</p>
+    </div>
+    <details data-k="triiOps"><summary>Historial de operaciones en Trii</summary><div class="scroll"><table class="tbl" id="tTriiOps"></table></div></details>
     <details data-k="triiCode"><summary>Actualizar con un código de Claude</summary>
       <p class="hint">Pídele a Claude "actualiza mi Trii": te da un código con tus acciones, precios y saldo. Pégalo aquí y toca Actualizar.</p>
       <textarea id="triiTxt" rows="3" placeholder='{"trii":{...}}'></textarea>
@@ -843,6 +855,38 @@ function triiTot(){const t=D.trii;if(!t)return{valor:0,aportado:0,gan:0,pct:0};c
   const valor=cop+usd*tasa,aportado=(t.aportes||[]).reduce((s,a)=>s+(+a.monto||0),0),gan=valor-aportado;
   return{valor,aportado,gan,pct:aportado?gan/aportado*100:0,cop,usd}}
 function triiFoto(){const t=TR();t.act=hoy();const v=Math.round(triiTot().valor);t.hist=t.hist.filter(h=>h.fecha!==t.act);t.hist.push({fecha:t.act,valor:v});if(t.hist.length>400)t.hist.shift()}
+
+function renderTriiExtra(){const t=TR(),x=triiTot(),tasa=+t.tasa||0;
+  const cc=p=>(+p.cant||0)*(+p.costo||0)*(p.mon==='USD'?tasa:1),vv=p=>(+p.cant||0)*(+p.precio||0)*(p.mon==='USD'?tasa:1);
+  const costo=t.pos.reduce((s,p)=>s+cc(p),0),valorAcc=t.pos.reduce((s,p)=>s+vv(p),0),efe=(+t.efectivoCOP||0)+(+t.efectivoUSD||0)*tasa;
+  const porPrecio=valorAcc-costo,otros=x.gan-porPrecio;
+  const org={cuenta:0,fondo:0,'':0};t.aportes.forEach(a=>org[a.movId?'cuenta':a.fondoId?'fondo':'']+=a.monto);
+  const de=[org.fondo?`tu fondo ${fmt(org.fondo)}`:'',org.cuenta?`tu cuenta ${fmt(org.cuenta)}`:'',org['']?`sin descontar ${fmt(org[''])}`:''].filter(Boolean).join(' · ');
+  const fila=(l,v,c='',h='')=>`<tr><td>${l}${h?`<div class="hint" style="margin:0;font-size:12px">${h}</div>`:''}</td><td class="n ${c}">${v}</td></tr>`;
+  const sg=v=>(v>=0?'+':'−')+fmt(Math.abs(v));
+  $('#triiRes').innerHTML=`<table class="tbl">`+
+    fila('Pusiste en Trii',fmt(x.aportado),'',de?'Salió de: '+de:'')+
+    fila('Compraste en acciones',fmt(costo),'',tasa?'Al precio de compra, en pesos al dólar de hoy':'')+
+    fila('Efectivo sin invertir en Trii',fmt(efe))+
+    fila('Tus acciones valen hoy',fmt(valorAcc))+
+    fila('Ganancia por precio de las acciones',sg(porPrecio),porPrecio>=0?'ok':'bad','Lo que han subido o bajado tus acciones')+
+    fila('Cambio del dólar y comisiones',sg(otros),otros>=0?'ok':'bad','Diferencia entre el dólar al que cambiaste y el de hoy, más costos')+
+    `<tr><td><b>Resultado total</b></td><td class="n ${x.gan>=0?'ok':'bad'}"><b>${sg(x.gan)}</b><div style="font-size:12px">${x.aportado?(x.pct>=0?'+':'')+x.pct.toFixed(2)+' %':''}</div></td></tr></table>`;
+  // gráfica
+  const H=[...t.hist].sort((a,b)=>a.fecha.localeCompare(b.fecha)),apHasta=f=>t.aportes.filter(a=>a.fecha<=f).reduce((s,a)=>s+a.monto,0);
+  if(H.length>=2){$('#triiNoCh').textContent='';$('#chTrii').style.display='';const txt=css('--mut'),grid=css('--line');
+    chart('chTrii',{type:'line',data:{labels:H.map(h=>h.fecha.slice(5)),datasets:[{label:'Vale',data:H.map(h=>h.valor),borderColor:css('--ok'),backgroundColor:css('--ok')+'22',fill:true,tension:.25,pointRadius:2},{label:'Lo que pusiste',data:H.map(h=>apHasta(h.fecha)),borderColor:css('--mut'),borderDash:[5,4],pointRadius:0,stepped:true}]},
+      options:{maintainAspectRatio:false,scales:{x:{ticks:{color:txt},grid:{color:grid}},y:{suggestedMin:Math.min(...H.map(h=>h.valor),...H.map(h=>apHasta(h.fecha)))*0.97,suggestedMax:Math.max(...H.map(h=>h.valor),...H.map(h=>apHasta(h.fecha)))*1.03,ticks:{color:txt,maxTicksLimit:5,callback:v=>fmt(v)},grid:{color:grid}}},plugins:{legend:{labels:{color:txt}},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${fmt(c.raw)}`}}}}})}
+  else{charts.chTrii?.destroy();$('#chTrii').style.display='none';$('#triiNoCh').textContent='Cada día que actualices tus precios queda guardado aquí. La gráfica aparece cuando tengas al menos dos días registrados.'}
+  // proyección
+  const A=+t.aporteMes||0;if(document.activeElement!==$('#triiMes'))$('#triiMes').value=A||'';
+  const fv=(r,n)=>{const m=Math.pow(1+r,1/12)-1,k=12*n;return x.valor*Math.pow(1+r,n)+(m?A*(Math.pow(1+m,k)-1)/m:A*k)};
+  $('#tTriiProy').innerHTML='<tr><th>En</th><th class="n">Habrás puesto</th><th class="n">Si rinde 4 % al año</th><th class="n">Si rinde 8 % al año</th><th class="n">Si rinde 12 % al año</th></tr>'+
+    [1,3,5,10].map(n=>{const puesto=x.aportado+A*12*n;return `<tr><td>${n} ${n===1?'año':'años'}</td><td class="n">${fmt(puesto)}</td>${[.04,.08,.12].map(r=>{const v=fv(r,n);return `<td class="n"><b>${fmt(v)}</b><div class="ok" style="font-size:12px">+${fmt(v-puesto)}</div></td>`}).join('')}</tr>`}).join('');
+  // operaciones
+  const O=[...(t.ops||[])].sort((a,b)=>b.fecha.localeCompare(a.fecha));
+  $('#tTriiOps').innerHTML=O.length?'<tr><th>Fecha</th><th>Operación</th><th class="n">Valor</th></tr>'+O.map(o=>`<tr><td>${esc(o.fecha)}</td><td>${esc(o.detalle)}</td><td class="n">${esc(o.monto)}</td></tr>`).join(''):'<tr><td class="hint">Pídele a Claude "actualiza mi Trii" y aquí verás tus depósitos, cambios de moneda y compras.</td></tr>'}
+$('#triiMes').onchange=e=>{TR().aporteMes=+e.target.value||0;save()};
 function renderTrii(){const t=TR(),x=triiTot(),tasa=+t.tasa||0;
   const dias=t.act?Math.round((new Date(hoy())-new Date(t.act))/864e5):null;
   $('#triiAct').innerHTML=t.act?(dias>7?`<span class="warn">Precios de hace ${dias} días</span>`:`Precios del ${t.act}`):'';
@@ -863,7 +907,8 @@ function renderTrii(){const t=TR(),x=triiTot(),tasa=+t.tasa||0;
     '';
   $('#triiEf').innerHTML=`<label>Efectivo en Trii (pesos)${inp('ef','efectivoCOP',t.efectivoCOP||0,0)}</label><label>Efectivo en Trii (dólares)${inp('ef','efectivoUSD',t.efectivoUSD||0,0)}</label><label>Dólar hoy (pesos por US$)${inp('ef','tasa',tasa||'',0,'placeholder="Ej: 3900"')}</label>`;
   const A=[...t.aportes].sort((a,b)=>b.fecha.localeCompare(a.fecha));
-  $('#tTriiAp').innerHTML=A.length?'<tr><th>Fecha</th><th>Detalle</th><th>¿De dónde salió?</th><th class="n">Valor</th><th></th></tr>'+A.map(a=>{const o=a.movId?'cuenta':a.fondoId?'fondo':'';return `<tr><td>${a.fecha}</td><td>${esc(a.desc||'')}</td><td><select onchange="triiOrigen('${a.id}',this.value)" style="min-width:150px"><option value="cuenta" ${o==='cuenta'?'selected':''}>${a.monto>=0?'De':'A'} mi cuenta</option><option value="fondo" ${o==='fondo'?'selected':''}>${a.monto>=0?'De':'A'} mi fondo</option><option value="" ${o===''?'selected':''}>No mover nada</option></select></td><td class="n ${a.monto>=0?'':'bad'}">${a.monto>=0?'+':'−'}${fmt(Math.abs(a.monto))}</td><td class="n"><button class="btn sm del" onclick="triiDelAp('${a.id}')">✕</button></td></tr>`}).join(''):'<tr><td class="hint">Sin aportes registrados.</td></tr>'}
+  $('#tTriiAp').innerHTML=A.length?'<tr><th>Fecha</th><th>Detalle</th><th>¿De dónde salió?</th><th class="n">Valor</th><th></th></tr>'+A.map(a=>{const o=a.movId?'cuenta':a.fondoId?'fondo':'';return `<tr><td>${a.fecha}</td><td>${esc(a.desc||'')}</td><td><select onchange="triiOrigen('${a.id}',this.value)" style="min-width:150px"><option value="cuenta" ${o==='cuenta'?'selected':''}>${a.monto>=0?'De':'A'} mi cuenta</option><option value="fondo" ${o==='fondo'?'selected':''}>${a.monto>=0?'De':'A'} mi fondo</option><option value="" ${o===''?'selected':''}>No mover nada</option></select></td><td class="n ${a.monto>=0?'':'bad'}">${a.monto>=0?'+':'−'}${fmt(Math.abs(a.monto))}</td><td class="n"><button class="btn sm del" onclick="triiDelAp('${a.id}')">✕</button></td></tr>`}).join(''):'<tr><td class="hint">Sin aportes registrados.</td></tr>';renderTriiExtra()}
+
 function triiSet(id,c,v){const t=TR();if(id==='ef'){t[c]=+v||0}else{const p=t.pos.find(x=>x.id===id);if(!p)return;p[c]=c==='ticker'?String(v).trim().toUpperCase():c==='mon'?v:(+v||0)}triiFoto();save()}
 function triiDel(id){const t=TR(),p=t.pos.find(x=>x.id===id);if(!p||!confirm(`¿Quitar ${p.ticker||'esta acción'} de la lista?`))return;t.pos=t.pos.filter(x=>x.id!==id);triiFoto();save()}
 function triiDelAp(id){const t=TR(),a=t.aportes.find(x=>x.id===id);if(!a||!conf())return;quitarLink(a);t.aportes=t.aportes.filter(x=>x.id!==id);save()}
@@ -882,6 +927,8 @@ $('#triiPaste').onclick=()=>{let d;try{d=JSON.parse($('#triiTxt').value.trim());
   if(nuevos.length){const tot=nuevos.reduce((s,a)=>s+(+a.monto||0),0);
     const org=confirm(`El código trae ${nuevos.length} ${nuevos.length===1?'aporte':'aportes'} por ${fmt(tot)}.\n\n¿Ese dinero salió de tu FONDO?\n(Acepta = sí, del fondo. Cancela = no)`)?'fondo':confirm(`¿Entonces lo descuento de tu CUENTA?\n• Acepta si AÚN NO lo registraste en Ingresos y egresos.\n• Cancela si ya lo anotaste (luego puedes cambiarlo en "Pasar o sacar dinero de Trii").`)?'cuenta':'';
     nuevos.forEach(a=>triiAporte(a.fecha,+a.monto||0,org,a.desc,String(a.ext||'')))}
+  if(Array.isArray(d.hist))d.hist.forEach(h=>{if(h&&h.fecha&&+h.valor){t.hist=t.hist.filter(z=>z.fecha!==h.fecha);t.hist.push({fecha:String(h.fecha),valor:Math.round(+h.valor)})}});
+  if(Array.isArray(d.ops))t.ops=d.ops.map(o=>({fecha:String(o.fecha||''),detalle:String(o.detalle||''),monto:String(o.monto||'')}));
   triiFoto();if(d.fecha)t.act=d.fecha;$('#triiTxt').value='';save();aviso('Trii actualizado: vale '+fmt(triiTot().valor))};
 
 // ---------- Salud financiera y recomendaciones ----------
